@@ -1,0 +1,195 @@
+# Exact
+
+![Exact on Android. Two friends paid a $3 bill in separate shares.](docs/header.png)
+
+[Download the Android APK · v1.0.1](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk) · [Direct mirror](https://exact.cryptobebra.xyz/download) · [Install and try it](#try-it-devnet-no-funds-needed) · [Tour the app](https://exact.cryptobebra.xyz) · [Verify the payment](#mainnet-proof)
+
+Scan a bill and split it among up to six people. Each friend can pay in SKR, BONK, JUP, SOL or USDC.
+Exact compares routes and checks the requested mint against CoinGecko before opening the wallet.
+
+**What counts as paid?** In one [mainnet payment](#mainnet-proof), the sender spent **122.05 SKR**.
+Exact checked that the recipient's USDC balance increased by **exactly 1.00** before marking the bill paid.
+
+## Try three things without spending money
+
+|                    Rank payment options                     |                          Catch a fake USDC request                          |                         Check both shares                          |
+| :---------------------------------------------------------: | :-------------------------------------------------------------------------: | :----------------------------------------------------------------: |
+| ![Ranked demo holdings](docs/screenshots/ranked-tokens.png) | ![A different mint blocks the request](docs/screenshots/lookalike-stop.png) | ![Two verified devnet shares](docs/screenshots/split-verified.png) |
+|                       Try a demo bill                       |                           Try a lookalike request                           |                   Pay on devnet with test tokens                   |
+
+Android 15 emulator, **v1.0.1 build 2**. The first screen uses sample holdings. The second blocks a mainnet
+lookalike before signing. The third shows two devnet payments. The walkthrough uses an earlier build.
+
+**What if the connection drops?** In a [12-second network cut](docs/EVIDENCE_LEDGER.md#build-2-on-android-15),
+Exact left the interrupted payment pending. After restart, Proof showed only the earlier confirmed payment.
+Check Proof before retrying.
+
+## Verify the build and payment
+
+| Check              | How                                                                        | Expected               |
+| ------------------ | -------------------------------------------------------------------------- | ---------------------- |
+| Clean build        | `npm ci && npx tsc --noEmit && npm run lint:check && npm run format:check` | exit 0                 |
+| App + widget tests | `npm test`                                                                 | 204 passed             |
+| Engine tests       | `cd server && npm ci && npm test`                                          | 68 passed              |
+| Mainnet payment    | [transaction](#mainnet-proof)                                              | 122.05 SKR → 1.00 USDC |
+| Signed APK         | SHA-256 in [Try it](#try-it-devnet-no-funds-needed)                        | `6856940e…7ed4aa`      |
+
+Every claim (mainnet proof, signing, hard stops) is indexed with its file in
+[docs/EVIDENCE_LEDGER.md](docs/EVIDENCE_LEDGER.md).
+
+## Try it (devnet, no funds needed)
+
+[Download Exact v1.0.1 (build 2)](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk)
+or use the [direct APK mirror](https://exact.cryptobebra.xyz/download). Both deliver `exact-v1.0.1-vc2-universal.apk`
+(100,208,053 bytes, 95.57 MiB) for arm64-v8a phones and x86_64 emulators. You can install it without the dApp Store.
+
+Choose the downloaded file in the [local browser verifier](https://exact.cryptobebra.xyz/#verify). Install only if it
+matches the release. You can also [check the signing certificate](docs/EVIDENCE_LEDGER.md#2-release-apk-signing-and-app-identity)
+and compare the SHA-256 below.
+
+```text
+6856940ebf48e6aad373fb246fcd50b2089b716bbc3a50d0c305e741c57ed4aa
+```
+
+1. Open the APK from **Downloads** and tap **Install**. If Android prompts you, allow installs for the app opening
+   this file only if you trust the source. Turn that permission off again afterward.
+2. The app opens in **Devnet test** mode. Tap **Try a demo bill**: a 4.20 USDC cafe bill, ranked against example
+   holdings with live prices, no wallet needed.
+3. Tap **Try a lookalike request**: a real mainnet token that calls itself "USD Coin" but is not the USDC contract
+   CoinGecko lists. Exact stops it and shows the real contract.
+4. Tap **Try a sample receipt**: a photo of a 17.40 EUR cafe bill is read on the Exact server. Check the total, tap
+   **More people**, then **Split into 2 shares**.
+5. To sign a test payment, use a Mobile Wallet Adapter wallet on devnet. Solana Mobile's
+   [Fake Wallet](https://github.com/solana-mobile/mobile-wallet-adapter/releases/tag/v2.1.1) is for testing only.
+   Connect and tap **Get test tokens**. Open a share, tap **Pay this on this phone**, choose a token and approve
+   once in the wallet, within about 20 seconds: a devnet payment expires about 36 seconds after Exact prepares it,
+   and Exact then says nothing was sent. Pay the second share with a different token. The split screen marks each
+   share paid after Exact reads the payment back from the chain. If a payment stays pending, check **Proof** before
+   trying again.
+
+Devnet test payments use the live mainnet exact-out quote; a test desk settles the same amounts with test tokens in
+one atomic devnet transaction and pays the fee. Mainnet mode pays with a real swap straight into the payee's USDC
+account.
+
+### Mainnet proof
+
+One real payment through the deployed server, signed by a small throwaway wallet: 122.05 SKR in,
+exactly 1.00 USDC out to the payee, one signature, found by its Solana Pay reference
+([transaction](https://explorer.solana.com/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY)).
+`server/scripts/mainnet-proof.ts` repeats it from any funded wallet (dry run unless `--go`).
+
+## How CoinGecko API is used
+
+All CoinGecko calls go through our own small server (`server/`), so no API key ships in the app. The server caches
+every response and caps its own usage. CoinGecko data decides three things: whether a requested token is the real
+one, what each held token is worth right now, and what the bill is in the user's money.
+
+| Endpoint                                              | What it decides                                                                                                 |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `/coins/solana/contract/{mint}`                       | Is the requested token a listed coin, and which one                                                             |
+| `/search` + `/coins/{id}`                             | For a token that calls itself e.g. "USDC": the contract the listed coin really uses on Solana (lookalike check) |
+| `/onchain/networks/solana/tokens/{mint}`              | Name, symbol and decimals of tokens that are not listed                                                         |
+| `/simple/price`                                       | The bill in the user's currency, the USDC peg check, and the market price of each listed token                  |
+| `/onchain/simple/networks/solana/token_price/{mints}` | Pool prices and pool reserves for long-tail tokens; thin pools are marked "costs more" or "too small"           |
+| `/onchain/wallets/{address}/balances`                 | The tokens a connected wallet holds on Solana (mainnet mode)                                                    |
+
+For every token you hold, the server compares the live exact-out route cost (Jupiter) with CoinGecko's market price,
+and ranks the options by the extra you would pay over the bill. A snapped bill or a Charge amount in local money is
+turned into USDC with `/simple/price`. The "Math & route details" drawer on Review lists each source with its time.
+
+> [!NOTE]
+> **CoinGecko API edge cases we solved**
+>
+> - **Unlisted is not an error:** a 404 from `/coins/solana/contract/{mint}` falls through to the GeckoTerminal
+>   record and the lookalike check.
+> - **Right price per token:** listed coins use aggregated `/simple/price`; pool prices only for the long tail;
+>   devnet test tokens are priced as their mainnet twins.
+> - **Inside the rate limit:** allow-listed paths, batched price calls, a shared cache (contracts 24 h, prices
+>   30 s) and per-minute/per-day caps.
+
+Price data by [CoinGecko](https://www.coingecko.com). On-chain data provided by
+[GeckoTerminal](https://www.geckoterminal.com).
+
+The same credit appears wherever a price is shown: under the Spendable Now figure on Home, on the review, charge, split
+and receipt screens, and beside the figure on the "Spendable now" home-screen widget.
+
+## What Exact checks before you pay
+
+- **Is it the real token?** The requested mint is compared with the contract CoinGecko lists. A token that calls
+  itself "USDC" (or any listed coin) but is a different contract is stopped before anything can be signed.
+- **What can its issuer do?** The server reads the token's own mint account and names, in plain words, the settings
+  that change a payment: a fee on every transfer (the payee would not get the exact amount, so the payment is
+  refused), paused or blocked transfers (refused), an issuer who can move the token out of any account, a program
+  that runs on every transfer, accounts that start frozen, and amounts that wallets show scaled.
+- **What will it really cost?** Each held token's exact-out route is priced against CoinGecko's market price; thin
+  pools and missing routes are shown as such, never hidden.
+
+## Reading a paper bill
+
+The photo is shrunk on the phone and sent to the Exact server, which reads the text with tesseract.js and an English
+model that ships with the server (no outside service, no key). Plain rules pick the line that says total (not the
+subtotal, tax, cash or card lines) and the currency from its symbol or code. You always see the line it read and can
+change the amount before charging or splitting. The photo is not stored.
+
+## How Solana Mobile is used
+
+- Started from the official Solana Mobile template (`expo-kit-minimal`); wallet connection through Seeker Connect and
+  Mobile Wallet Adapter, as wired by the template.
+- Every payment is one Mobile Wallet Adapter `signTransactions` request: the wallet signs a single versioned
+  transaction (swap + transfer to the payee + the Solana Pay reference key).
+- Solana Pay transfer requests in and out: `solana:` links open the app directly; the Charge screen makes a Solana Pay
+  QR with a fresh reference key; payments are found by that reference and verified by the payee's token balance
+  change, not by a "sent" message.
+- Seeker Genesis Token: Proof shows whether the connected wallet holds one (read from mainnet with Solana Mobile's
+  own `@solana-mobile/skr-genesis-token` package, nothing signed), and receipts paid from such a wallet say so. It
+  never gates a feature.
+- Phone features: camera for QR codes and bills, photos from the gallery, `solana:` links, local notifications and
+  haptics when a payment lands.
+- SKR is a first-class payment token (the demo uses it); the release APK is signed. Compare its certificate with the [pinned fingerprint](docs/EVIDENCE_LEDGER.md#2-release-apk-signing-and-app-identity).
+
+## Built during the hackathon
+
+Everything in this repository was built from 5 December 2026, starting from the official template's scaffold (first private
+commit). The payment engine (`server/`), the bill reader, the devnet test desk, all app screens and the CI end-to-end
+tests are new.
+
+## Setup
+
+App (Expo, React Native 0.88):
+
+```bash
+npm ci
+cp .env.example .env            # optional: point EXPO_PUBLIC_API_URL at your own server
+npx expo prebuild -p android
+cd android && ./gradlew assembleRelease
+```
+
+Server (Vercel functions, Node 22):
+
+```bash
+cd server
+npm ci
+cp .env.example .env            # add your CoinGecko API key and a devnet desk key
+npm test                        # unit tests
+npm run dev                     # local API on :8787
+node scripts/build-vercel.mjs   # self-contained bundles in .vercel-out/ for deployment
+```
+
+Devnet test desk (one time): create keys with `scripts/devnet-keys.ts`, fund the desk with devnet SOL, then run
+`scripts/devnet-setup.ts` to create the test tokens. `scripts/live-check.ts <url>` runs a full payment against a
+deployment: answer, lookalike stop, test tokens, build, sign, send, verify.
+
+## Tests
+
+- `npm test` (app) and `cd server && npm test` (engine: link parsing, exact amounts, caps, ranking, lookalike check,
+  issuer settings read from saved mainnet mint accounts, bill reading including a real OCR run on the sample receipt).
+- The original private CI workflow includes two API-35 emulator lanes using the official Fake Wallet. The build 2 run was build-only and skipped these checks. The full suite covers 17 payment
+  checks (demo, lookalike stop, test tokens, verified devnet payment, restart, decline, Charge, a two-token split, the
+  sample receipt) and the template's 11 wallet checks.
+
+## License
+
+Apache 2.0 (from the template). See LICENSE. Third-party notices: the bill reader uses tesseract.js and the tessdata
+English model (both Apache 2.0); see `server/ocr/SOURCE.txt`.
+
+[Source history and evidence](PROVENANCE.md)

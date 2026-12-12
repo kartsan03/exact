@@ -1,0 +1,255 @@
+{
+  "request": {
+    "path": "analyze",
+    "body": {
+      "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=4.20&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&reference=2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4&label=Demo+caf%C3%A9&message=Flat+white+%2B+croissant",
+      "fiat": "eur",
+      "cluster": "mainnet"
+    }
+  },
+  "status": 200,
+  "response": {
+    "cluster": "mainnet",
+    "request": {
+      "recipient": "n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh",
+      "amount": "4.20",
+      "splToken": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "reference": ["2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4"],
+      "label": "Demo café",
+      "message": "Flat white + croissant",
+      "memo": null,
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "decimals": 6
+    },
+    "guard": {
+      "status": "listed",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "coinId": "usd-coin",
+      "realMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "realCoinId": "usd-coin",
+      "message": "This is the USDC that CoinGecko lists for Solana."
+    },
+    "bill": {
+      "amount": "4.20",
+      "usd": 4.1980722,
+      "fiat": 3.8770536000000004,
+      "currency": "eur",
+      "usdcUsd": 0.999541,
+      "pegOk": true
+    },
+    "holdings": {
+      "source": "example",
+      "wallet": null,
+      "updatedAt": null
+    },
+    "options": [
+      {
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "pricedAs": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "balance": 8,
+        "balanceUsd": 7.996328,
+        "payAmount": "4.20",
+        "payAmountMax": "4.20",
+        "costUsd": 4.1980722,
+        "costFiat": 3.8770536000000004,
+        "extraVsBillPct": 0,
+        "extraVsBestFiat": 0,
+        "priceImpactPct": null,
+        "route": [],
+        "mark": {
+          "usd": 0.999541,
+          "source": "aggregated"
+        },
+        "direct": true,
+        "status": "ok",
+        "guard": {
+          "status": "listed",
+          "message": "This is the USDC that CoinGecko lists for Solana."
+        },
+        "reason": "Pays the bill directly in USDC, no swap.",
+        "decimals": 6
+      },
+      {
+        "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "pricedAs": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "symbol": "BONK",
+        "name": "Bonk",
+        "balance": 3000000,
+        "balanceUsd": 5.1,
+        "payAmount": "2469524.83307",
+        "payAmountMax": "2494220.08141",
+        "costUsd": 4.198192216219001,
+        "costFiat": 3.877164438806902,
+        "extraVsBillPct": 0.0028588412319452416,
+        "extraVsBestFiat": 0.00011083880690154757,
+        "priceImpactPct": 0.17857165555723206,
+        "route": ["Whirlpool", "PancakeSwap"],
+        "mark": {
+          "usd": 1.7e-6,
+          "source": "aggregated"
+        },
+        "direct": false,
+        "status": "ok",
+        "guard": {
+          "status": "listed",
+          "message": "This is the BONK that CoinGecko lists for Solana."
+        },
+        "reason": "Swaps about 2469525 BONK so the payee gets exactly 4.20 USDC.",
+        "decimals": 5
+      },
+      {
+        "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "pricedAs": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "symbol": "JUP",
+        "name": "Jupiter",
+        "balance": 60,
+        "balanceUsd": 10.82934,
+        "payAmount": "23.301677",
+        "payAmountMax": "23.534694",
+        "costUsd": 4.205696380053,
+        "costFiat": 3.884094773499001,
+        "extraVsBillPct": 0.18161145615838148,
+        "extraVsBestFiat": 0.007041173499000575,
+        "priceImpactPct": 0.15834526893771045,
+        "route": ["Raydium CLMM", "PancakeSwap"],
+        "mark": {
+          "usd": 0.180489,
+          "source": "aggregated"
+        },
+        "direct": false,
+        "status": "ok",
+        "guard": {
+          "status": "listed",
+          "message": "This is the JUP that CoinGecko lists for Solana."
+        },
+        "reason": "Swaps about 23.30 JUP so the payee gets exactly 4.20 USDC.",
+        "decimals": 6
+      },
+      {
+        "mint": "So11111111111111111111111111111111111111112",
+        "pricedAs": "So11111111111111111111111111111111111111112",
+        "symbol": "SOL",
+        "name": "Solana",
+        "balance": 0.4,
+        "balanceUsd": 22.252000000000002,
+        "payAmount": "0.075623509",
+        "payAmountMax": "0.076379745",
+        "costUsd": 4.206935805670001,
+        "costFiat": 3.8852394225953946,
+        "extraVsBillPct": 0.21113514126793742,
+        "extraVsBestFiat": 0.008185822595394132,
+        "priceImpactPct": 0.028188521792178116,
+        "route": ["PancakeSwap"],
+        "mark": {
+          "usd": 55.63,
+          "source": "aggregated"
+        },
+        "direct": false,
+        "status": "ok",
+        "guard": {
+          "status": "listed",
+          "message": "This is the SOL that CoinGecko lists for Solana."
+        },
+        "reason": "Swaps about 0.0756 SOL so the payee gets exactly 4.20 USDC.",
+        "decimals": 9
+      },
+      {
+        "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+        "pricedAs": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+        "symbol": "SKR",
+        "name": "Seeker",
+        "balance": 4000,
+        "balanceUsd": 30.01492,
+        "payAmount": "562.362377",
+        "payAmountMax": "567.986001",
+        "costUsd": 4.219815439166211,
+        "costFiat": 3.8971341750041693,
+        "extraVsBillPct": 0.5179339022852059,
+        "extraVsBestFiat": 0.02008057500416882,
+        "priceImpactPct": 0.601708370786121,
+        "route": ["Whirlpool"],
+        "mark": {
+          "usd": 0.00750373,
+          "source": "aggregated"
+        },
+        "direct": false,
+        "status": "ok",
+        "guard": {
+          "status": "listed",
+          "message": "This is the SKR that CoinGecko lists for Solana."
+        },
+        "reason": "Swaps about 562 SKR so the payee gets exactly 4.20 USDC.",
+        "decimals": 6
+      },
+      {
+        "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+        "pricedAs": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+        "symbol": "WIF",
+        "name": "dogwifhat",
+        "balance": 25,
+        "balanceUsd": 2.7897749999999997,
+        "payAmount": null,
+        "payAmountMax": null,
+        "costUsd": null,
+        "costFiat": null,
+        "extraVsBillPct": null,
+        "extraVsBestFiat": null,
+        "priceImpactPct": null,
+        "route": [],
+        "mark": {
+          "usd": 0.111591,
+          "source": "aggregated"
+        },
+        "direct": false,
+        "status": "insufficient",
+        "guard": {
+          "status": "listed",
+          "message": "This is the WIF that CoinGecko lists for Solana."
+        },
+        "reason": "Your WIF is worth less than the bill.",
+        "decimals": 6
+      }
+    ],
+    "best": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "payeeAccountExists": false,
+    "fees": {
+      "networkSol": 2e-5,
+      "accountRentSol": 0.00203928,
+      "note": "The payee has no account for this token yet; your payment opens it once (refundable rent)."
+    },
+    "sources": [
+      {
+        "name": "CoinGecko",
+        "what": "listed contract for the requested token (/coins/solana/contract, onchain token)",
+        "at": "2026-12-05T17:08:27.566Z"
+      },
+      {
+        "name": "CoinGecko",
+        "what": "USDC in EUR (/simple/price)",
+        "at": "2026-12-05T17:08:27.682Z"
+      },
+      {
+        "name": "CoinGecko",
+        "what": "onchain token prices and pool reserves (/onchain/simple/.../token_price)",
+        "at": "2026-12-05T17:08:27.824Z"
+      },
+      {
+        "name": "CoinGecko",
+        "what": "aggregated market price for listed coins (/simple/price)",
+        "at": "2026-12-05T17:08:27.891Z"
+      },
+      {
+        "name": "Jupiter",
+        "what": "exact-out quotes that deliver the bill amount (lite-api /quote)",
+        "at": "2026-12-05T17:08:27.937Z"
+      }
+    ],
+    "partial": [],
+    "analyzedAt": "2026-12-05T17:08:27.973Z"
+  }
+}

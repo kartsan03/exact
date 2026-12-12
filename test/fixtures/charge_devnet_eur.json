@@ -1,0 +1,22 @@
+{
+  "request": {
+    "path": "charge",
+    "body": {
+      "amount": "12.50",
+      "currency": "eur",
+      "cluster": "devnet"
+    }
+  },
+  "status": 200,
+  "response": {
+    "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=13.55&spl-token=31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21&reference=E2q6WWqk2Nr2zGKTRwAtiqMycUiarokcYbMSn3v3kVZ3&label=Exact+bill&message=12.50+EUR",
+    "usdc": "13.55",
+    "fiat": "12.50",
+    "currency": "eur",
+    "ratePerUsdc": 0.923108,
+    "rateAt": 1796490493,
+    "reference": "E2q6WWqk2Nr2zGKTRwAtiqMycUiarokcYbMSn3v3kVZ3",
+    "recipient": "n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh",
+    "cluster": "devnet"
+  }
+}

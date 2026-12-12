@@ -1,0 +1,23 @@
+{
+  "request": {
+    "path": "charge",
+    "body": {
+      "amount": "3",
+      "currency": "usd",
+      "cluster": "mainnet",
+      "recipient": "n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh"
+    }
+  },
+  "status": 200,
+  "response": {
+    "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=3.01&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&reference=JDWGWaJeV311j5Mpc866G17kDpawVanjZw6xk8PvbjAB&label=Exact+bill&message=3.00+USD",
+    "usdc": "3.01",
+    "fiat": "3.00",
+    "currency": "usd",
+    "ratePerUsdc": 0.999446,
+    "rateAt": 1796490473,
+    "reference": "JDWGWaJeV311j5Mpc866G17kDpawVanjZw6xk8PvbjAB",
+    "recipient": "n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh",
+    "cluster": "mainnet"
+  }
+}

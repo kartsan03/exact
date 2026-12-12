@@ -1,0 +1,20 @@
+{
+  "request": {
+    "path": "build",
+    "body": {
+      "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=4.20&spl-token=31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21&reference=2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4&label=Demo+caf%C3%A9&message=Flat+white+%2B+croissant",
+      "payer": "GDuxtKEDVtuG8hxVAtSDWVv845cnwU7zPZsZDEfxGtCc",
+      "payMint": "ASeS9KDjCL7jskhivpzzfJf4Sd1oNwJ81MThp4C7wKHw",
+      "cluster": "devnet"
+    }
+  },
+  "status": 200,
+  "response": {
+    "cluster": "devnet",
+    "tx": "AjedKCmWHNnHzlbUWGtIsIrQmecqqXLbTcC++Ad7qLwPp40AsMUA6r9loGz8eOOR9BRWN7ef5yZdolSszhjP3QYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAIBBw1/dFEEbqRg6lJAfL3+p49h7ZcpaVGluWKqBtC77jj/TOIuKN9dG68ve73lsvvGB3+DoYkSNl4eIiklLYKzG1CVqI2oL7dX9wt1CQmj+n8qn9ILpdebFWwzXX/IY2F6UIkcg04vaT+/TNxR9k1XsavgqrY0Rc6+0CslEV+78wLGOvh5z8p7U4c3sQfzORg9EcVIop2NoC2PPEKEvOVZTxrXqKLcDg8hXlThXkaO/D3nwDkP0CVxLKvxUYyRjpeLM8yMlyWPTiSJ8bs9ECkUjg2DC1oTmdr/EIQEjnvY2+n4WQuQHJALOiGi3gPkuuPuhCwkIR462+9FqXcyM0t664AyHeNqQpGeHBZyjO5Ezo741LhyDlXqNhj8T8Knqf5sCbIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpjEsHXRc2ou3ybJ9GqZgo6SCDJrR5ftoU+TEP6VWWPU4a1DJiCGdJBk6YQULuPuUY+2EaLT6WfTumwK69ZUTfQfPY5utS5Aoxn7QuOFdGB4+fElMPH8j5wIA9Cb3lZ5gHBAYGAAIHCAkKAQEGBgADAAsJCgEBCgQECwMBCgwJ+IQhAAAAAAYKBQUIAgAMCgxAFkAAAAAAAAYA",
+    "reference": ["2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4"],
+    "payRaw": "562362377",
+    "lastValidBlockHeight": 516868809,
+    "how": "jupiter-mainnet-exact-out"
+  }
+}

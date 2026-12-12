@@ -1,0 +1,82 @@
+{
+  "request": {
+    "path": "analyze",
+    "body": {
+      "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=4.20&spl-token=31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21&reference=2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4&label=Demo+caf%C3%A9&message=Flat+white+%2B+croissant",
+      "wallet": "GDuxtKEDVtuG8hxVAtSDWVv845cnwU7zPZsZDEfxGtCc",
+      "fiat": "eur",
+      "cluster": "devnet"
+    }
+  },
+  "status": 200,
+  "response": {
+    "cluster": "devnet",
+    "request": {
+      "recipient": "n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh",
+      "amount": "4.20",
+      "splToken": "31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21",
+      "reference": ["2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4"],
+      "label": "Demo café",
+      "message": "Flat white + croissant",
+      "memo": null,
+      "mint": "31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21",
+      "symbol": "tUSDC",
+      "decimals": 6
+    },
+    "guard": {
+      "status": "test",
+      "mint": "31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21",
+      "symbol": "tUSDC",
+      "name": "Devnet test tUSDC",
+      "coinId": null,
+      "realMint": null,
+      "realCoinId": null,
+      "message": "Devnet test token minted by this app's test desk (stands in for USDC)."
+    },
+    "bill": {
+      "amount": "4.20",
+      "usd": 4.1980722,
+      "fiat": 3.8770536000000004,
+      "currency": "eur",
+      "usdcUsd": 0.999541,
+      "pegOk": true
+    },
+    "holdings": {
+      "source": "devnet",
+      "wallet": "GDuxtKEDVtuG8hxVAtSDWVv845cnwU7zPZsZDEfxGtCc",
+      "updatedAt": null
+    },
+    "options": [],
+    "best": null,
+    "payeeAccountExists": true,
+    "fees": {
+      "networkSol": 0,
+      "accountRentSol": 0,
+      "note": "Devnet test: the test desk pays the network fee."
+    },
+    "sources": [
+      {
+        "name": "CoinGecko",
+        "what": "listed contract for the requested token (/coins/solana/contract, onchain token)",
+        "at": "2026-12-05T17:08:28.756Z"
+      },
+      {
+        "name": "CoinGecko",
+        "what": "USDC in EUR (/simple/price)",
+        "at": "2026-12-05T17:08:28.756Z"
+      },
+      {
+        "name": "Solana devnet RPC",
+        "what": "your devnet test-token balances",
+        "at": "2026-12-05T17:08:28.785Z"
+      },
+      {
+        "name": "CoinGecko",
+        "what": "onchain token prices and pool reserves (/onchain/simple/.../token_price)",
+        "at": "2026-12-05T17:08:28.909Z"
+      }
+    ],
+    "partial": [],
+    "analyzedAt": "2026-12-05T17:08:28.921Z"
+  }
+}

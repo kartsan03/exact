@@ -1,0 +1,26 @@
+{
+  "request": {
+    "path": "samples?cluster=mainnet",
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "cluster": "mainnet",
+    "samples": [
+      {
+        "id": "cafe",
+        "title": "Café bill, 4.20 USDC",
+        "cluster": "devnet",
+        "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=4.20&spl-token=31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21&reference=HdeaiymJCSNP3sZugxmhsVxw79Bt2AKqKiBeidN9s2zF&label=Demo+caf%C3%A9&message=Flat+white+%2B+croissant",
+        "note": "Devnet test bill: settled for real on devnet, priced at live mainnet quotes."
+      },
+      {
+        "id": "lookalike",
+        "title": "A \"USDC\" request that is not USDC",
+        "cluster": "mainnet",
+        "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=4.20&spl-token=9io91YQfnNwCM8joTwihSgK2ZmbL1fyiTQXo22bBDrSW&reference=5J3Zvqpc9b9mhMJPB4Dszeqbn2VQPxGnaDikw1xpB6Gq&label=Sample+request&message=Looks+like+USDC",
+        "note": "Real mainnet token that names itself USDC. Exact stops before any signing."
+      }
+    ]
+  }
+}

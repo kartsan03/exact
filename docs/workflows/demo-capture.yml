@@ -1,0 +1,83 @@
+name: demo-capture
+
+# Records the human-paced product walkthrough (e2e/demo.sh) on a clean API-35 emulator, from the release APK of an
+# earlier gate run: four MP4 clips, keyframes, timestamps and a shot log, uploaded as the demo-clips artifact.
+
+on:
+  push:
+    branches: [ui-refresh]
+    paths:
+      - '.github/workflows/demo-capture.yml'
+      - 'ci/demo-capture.sh'
+      - 'e2e/demo.sh'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: gate run id whose `apk` artifact to record
+        type: string
+        default: '48654207975'
+      show_touches:
+        description: show the touch dot on every tap
+        type: boolean
+        default: true
+      bitrate:
+        description: screen recording bit rate in bps
+        type: string
+        default: '10000000'
+      size:
+        description: recording size (falls back to 720x1600 when the emulator encoder refuses it)
+        type: string
+        default: '1080x2400'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    # Room for the full walkthrough plus a one-time payment retry in clips 3 and 4.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: apk
+          run-id: ${{ inputs.run_id || '48654207975' }}
+          github-token: ${{ github.token }}
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -la /dev/kvm
+      - name: Fetch fakewallet (official MWA test wallet)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v2.1.1 -R solana-mobile/mobile-wallet-adapter -p fakewallet-v1-debug.apk -D wallet
+          sha256sum wallet/fakewallet-v1-debug.apk
+          find apk -name '*.apk' -exec sha256sum {} \;
+      - name: Emulator + demo walkthrough
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SHOW_TOUCHES: ${{ github.event_name == 'workflow_dispatch' && (inputs.show_touches && '1' || '0') || '1' }}
+          BITRATE: ${{ inputs.bitrate || '10000000' }}
+          SIZE: ${{ inputs.size || '1080x2400' }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash ci/demo-capture.sh apk/android/app/build/outputs/apk/release/app-release.apk wallet/fakewallet-v1-debug.apk out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-clips
+          path: out
+          retention-days: 14

@@ -1,0 +1,30 @@
+{
+  "request": {
+    "path": "faucet",
+    "body": {
+      "wallet": "GDuxtKEDVtuG8hxVAtSDWVv845cnwU7zPZsZDEfxGtCc"
+    }
+  },
+  "status": 200,
+  "response": {
+    "signature": "2Kd47E7S6DNtuhJFvg2irsfNd9TVbYnRoMBuQ8uKi6VJrT2B3FsSxHdTH19MvRjptHA9bwV2qbq9oDauZQk9DCVi",
+    "tokens": [
+      {
+        "symbol": "tUSDC",
+        "amount": "15"
+      },
+      {
+        "symbol": "tSKR",
+        "amount": "5000"
+      },
+      {
+        "symbol": "tBONK",
+        "amount": "3000000"
+      },
+      {
+        "symbol": "tJUP",
+        "amount": "60"
+      }
+    ]
+  }
+}

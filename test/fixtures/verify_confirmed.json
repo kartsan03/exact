@@ -1,0 +1,18 @@
+{
+  "request": {
+    "path": "verify",
+    "body": {
+      "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=4.20&spl-token=31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21&reference=2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4&label=Demo+caf%C3%A9&message=Flat+white+%2B+croissant",
+      "cluster": "devnet"
+    }
+  },
+  "status": 200,
+  "response": {
+    "status": "confirmed",
+    "signature": "27VS1T4PvG4D3yMmzR4ecXdeNXuUE26yZJtrYiWjML7zofAWqtRAcT75gguPdTJUeBUiuS7xiy1811Guewj3cgCu",
+    "payeeReceivedRaw": "4200000",
+    "expectedRaw": "4200000",
+    "explorer": "https://explorer.solana.com/tx/27VS1T4PvG4D3yMmzR4ecXdeNXuUE26yZJtrYiWjML7zofAWqtRAcT75gguPdTJUeBUiuS7xiy1811Guewj3cgCu?cluster=devnet",
+    "checkedAt": "2026-12-05T17:08:34.144Z"
+  }
+}

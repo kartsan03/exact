@@ -1,0 +1,14 @@
+{
+  "request": {
+    "path": "analyze",
+    "body": {
+      "link": "hello there",
+      "cluster": "mainnet"
+    }
+  },
+  "status": 400,
+  "response": {
+    "error": "No Solana Pay link found",
+    "code": "bad_link"
+  }
+}

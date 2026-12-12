@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/sgt?wallet=D2ehKLUQApN8ZxcANjwuTJC7bk7BMJn2voofXy17tCrs"
+  },
+  "status": 200,
+  "response": {
+    "wallet": "D2ehKLUQApN8ZxcANjwuTJC7bk7BMJn2voofXy17tCrs",
+    "holds": true,
+    "memberNumber": "20",
+    "mint": "5mXbkqKz883aufhAsx3p5Z1NcvD2ppZbdTTznM6oUKLj",
+    "group": "GT22s89nU4iWFkNXj1Bw6uYhJJWDRPpShHt4Bk8f99Te",
+    "checkedAt": "2026-12-05T20:42:17.170Z"
+  }
+}

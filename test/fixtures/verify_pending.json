@@ -1,0 +1,18 @@
+{
+  "request": {
+    "path": "verify",
+    "body": {
+      "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=4.20&spl-token=31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21&reference=2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4&label=Demo+caf%C3%A9&message=Flat+white+%2B+croissant",
+      "cluster": "devnet"
+    }
+  },
+  "status": 200,
+  "response": {
+    "status": "pending",
+    "signature": null,
+    "payeeReceivedRaw": null,
+    "expectedRaw": "4200000",
+    "explorer": null,
+    "checkedAt": "2026-12-05T17:08:31.381Z"
+  }
+}

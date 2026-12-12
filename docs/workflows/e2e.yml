@@ -1,0 +1,70 @@
+name: e2e
+
+# Two clean API-35 emulators: install the release APK + the official fakewallet, then run the
+# connect/sign E2E with screen recording. Callable from gate.yml, or by hand on an earlier run's APK.
+
+on:
+  workflow_call:
+    inputs:
+      run_id:
+        type: string
+        default: ''
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: run id whose `apk` artifact to test (empty = this run)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  lane:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        lane: [a, b]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: apk
+          run-id: ${{ inputs.run_id != '' && inputs.run_id || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -la /dev/kvm
+      - name: Fetch fakewallet (official MWA test wallet)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v2.1.1 -R solana-mobile/mobile-wallet-adapter -p fakewallet-v1-debug.apk -D wallet
+          sha256sum wallet/fakewallet-v1-debug.apk
+          find apk -name '*.apk' -exec sha256sum {} \;
+      - name: Emulator + connect/sign test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash ci/gate-e2e.sh apk/android/app/build/outputs/apk/release/app-release.apk wallet/fakewallet-v1-debug.apk out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-${{ matrix.lane }}
+          path: out
+          retention-days: 14

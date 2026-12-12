@@ -1,0 +1,2 @@
+eng.traineddata.gz: English LSTM model "4.0.0_best_int" from the @tesseract.js-data/eng package (tessdata, Apache-2.0),
+gzip-compressed. Loaded by server/lib/ocr.ts through tesseract.js (Apache-2.0).

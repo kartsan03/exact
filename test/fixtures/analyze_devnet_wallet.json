@@ -1,0 +1,205 @@
+{
+  "request": {
+    "path": "analyze",
+    "body": {
+      "link": "solana:n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh?amount=4.20&spl-token=31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21&reference=2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4&label=Demo+caf%C3%A9&message=Flat+white+%2B+croissant",
+      "wallet": "GDuxtKEDVtuG8hxVAtSDWVv845cnwU7zPZsZDEfxGtCc",
+      "fiat": "eur",
+      "cluster": "devnet"
+    }
+  },
+  "status": 200,
+  "response": {
+    "cluster": "devnet",
+    "request": {
+      "recipient": "n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh",
+      "amount": "4.20",
+      "splToken": "31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21",
+      "reference": ["2ojGYocZeYPjpLRsEHEsdCAcsWSF7pvEpe7TxBk45dC4"],
+      "label": "Demo café",
+      "message": "Flat white + croissant",
+      "memo": null,
+      "mint": "31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21",
+      "symbol": "tUSDC",
+      "decimals": 6
+    },
+    "guard": {
+      "status": "test",
+      "mint": "31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21",
+      "symbol": "tUSDC",
+      "name": "Devnet test tUSDC",
+      "coinId": null,
+      "realMint": null,
+      "realCoinId": null,
+      "message": "Devnet test token minted by this app's test desk (stands in for USDC)."
+    },
+    "bill": {
+      "amount": "4.20",
+      "usd": 4.1980722,
+      "fiat": 3.8770536000000004,
+      "currency": "eur",
+      "usdcUsd": 0.999541,
+      "pegOk": true
+    },
+    "holdings": {
+      "source": "devnet",
+      "wallet": "GDuxtKEDVtuG8hxVAtSDWVv845cnwU7zPZsZDEfxGtCc",
+      "updatedAt": null
+    },
+    "options": [
+      {
+        "mint": "31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21",
+        "pricedAs": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "symbol": "tUSDC",
+        "name": "Devnet test USDC",
+        "balance": 15,
+        "balanceUsd": 14.993115,
+        "payAmount": "4.20",
+        "payAmountMax": "4.20",
+        "costUsd": 4.1980722,
+        "costFiat": 3.8770536000000004,
+        "extraVsBillPct": 0,
+        "extraVsBestFiat": 0,
+        "priceImpactPct": null,
+        "route": [],
+        "mark": {
+          "usd": 0.999541,
+          "source": "aggregated"
+        },
+        "direct": true,
+        "status": "ok",
+        "guard": {
+          "status": "test",
+          "message": "Devnet test token minted by this app's test desk (stands in for USDC)."
+        },
+        "reason": "Pays the bill directly in tUSDC, no swap.",
+        "decimals": 6
+      },
+      {
+        "mint": "BgbRTsVmJ7FJTJUTumEix9mgH4Dn7AkqcFRULTHye9q6",
+        "pricedAs": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "symbol": "tBONK",
+        "name": "Devnet test BONK",
+        "balance": 3000000,
+        "balanceUsd": 5.1,
+        "payAmount": "2469524.83307",
+        "payAmountMax": "2494220.08141",
+        "costUsd": 4.198192216219001,
+        "costFiat": 3.877164438806902,
+        "extraVsBillPct": 0.0028588412319452416,
+        "extraVsBestFiat": 0.00011083880690154757,
+        "priceImpactPct": 0.17857165555723206,
+        "route": ["Whirlpool", "PancakeSwap"],
+        "mark": {
+          "usd": 1.7e-6,
+          "source": "aggregated"
+        },
+        "direct": false,
+        "status": "ok",
+        "guard": {
+          "status": "test",
+          "message": "Devnet test token minted by this app's test desk (stands in for BONK)."
+        },
+        "reason": "Swaps about 2469525 tBONK so the payee gets exactly 4.20 tUSDC.",
+        "decimals": 5
+      },
+      {
+        "mint": "xLzQrVKBrugo1kic2KpwZKVh3fPkUE3cvk8SNCYtLxC",
+        "pricedAs": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "symbol": "tJUP",
+        "name": "Devnet test JUP",
+        "balance": 60,
+        "balanceUsd": 10.82934,
+        "payAmount": "23.301677",
+        "payAmountMax": "23.534694",
+        "costUsd": 4.205696380053,
+        "costFiat": 3.884094773499001,
+        "extraVsBillPct": 0.18161145615838148,
+        "extraVsBestFiat": 0.007041173499000575,
+        "priceImpactPct": 0.15834526893771045,
+        "route": ["Raydium CLMM", "PancakeSwap"],
+        "mark": {
+          "usd": 0.180489,
+          "source": "aggregated"
+        },
+        "direct": false,
+        "status": "ok",
+        "guard": {
+          "status": "test",
+          "message": "Devnet test token minted by this app's test desk (stands in for JUP)."
+        },
+        "reason": "Swaps about 23.30 tJUP so the payee gets exactly 4.20 tUSDC.",
+        "decimals": 6
+      },
+      {
+        "mint": "ASeS9KDjCL7jskhivpzzfJf4Sd1oNwJ81MThp4C7wKHw",
+        "pricedAs": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+        "symbol": "tSKR",
+        "name": "Devnet test SKR",
+        "balance": 5000,
+        "balanceUsd": 37.51865,
+        "payAmount": "562.362377",
+        "payAmountMax": "567.986001",
+        "costUsd": 4.219815439166211,
+        "costFiat": 3.8971341750041693,
+        "extraVsBillPct": 0.5179339022852059,
+        "extraVsBestFiat": 0.02008057500416882,
+        "priceImpactPct": 0.601708370786121,
+        "route": ["Whirlpool"],
+        "mark": {
+          "usd": 0.00750373,
+          "source": "aggregated"
+        },
+        "direct": false,
+        "status": "ok",
+        "guard": {
+          "status": "test",
+          "message": "Devnet test token minted by this app's test desk (stands in for SKR)."
+        },
+        "reason": "Swaps about 562 tSKR so the payee gets exactly 4.20 tUSDC.",
+        "decimals": 6
+      }
+    ],
+    "best": "31fx7keP1xpoc1ArYmgFWRBY7WQ4rYJMnEyKTECKRo21",
+    "payeeAccountExists": true,
+    "fees": {
+      "networkSol": 0,
+      "accountRentSol": 0,
+      "note": "Devnet test: the test desk pays the network fee."
+    },
+    "sources": [
+      {
+        "name": "CoinGecko",
+        "what": "listed contract for the requested token (/coins/solana/contract, onchain token)",
+        "at": "2026-12-05T17:08:30.196Z"
+      },
+      {
+        "name": "CoinGecko",
+        "what": "USDC in EUR (/simple/price)",
+        "at": "2026-12-05T17:08:30.196Z"
+      },
+      {
+        "name": "Solana devnet RPC",
+        "what": "your devnet test-token balances",
+        "at": "2026-12-05T17:08:30.209Z"
+      },
+      {
+        "name": "CoinGecko",
+        "what": "onchain token prices and pool reserves (/onchain/simple/.../token_price)",
+        "at": "2026-12-05T17:08:30.376Z"
+      },
+      {
+        "name": "CoinGecko",
+        "what": "aggregated market price for listed coins (/simple/price)",
+        "at": "2026-12-05T17:08:30.892Z"
+      },
+      {
+        "name": "Jupiter",
+        "what": "exact-out quotes that deliver the bill amount (lite-api /quote)",
+        "at": "2026-12-05T17:08:30.893Z"
+      }
+    ],
+    "partial": [],
+    "analyzedAt": "2026-12-05T17:08:30.905Z"
+  }
+}

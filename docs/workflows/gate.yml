@@ -1,0 +1,129 @@
+name: gate
+
+# Build a release APK (JS bundled, no Metro) and prove connect + sign against the official
+# fakewallet on two clean emulators. The only secrets used are the release signing key (sign step).
+
+# Owner budget 12-05: ~150 Actions min/day. The full gate runs on demand (before each day's exit test)
+# and once nightly; pushes run only ci.yml (typecheck, lint, unit tests).
+on:
+  workflow_dispatch:
+    inputs:
+      abis:
+        description: native ABIs in the APK (default arm64-v8a for Solana Seeker / Android phones plus x86_64 for the CI emulators)
+        type: string
+        default: arm64-v8a,x86_64
+      build_only:
+        description: build, sign and scan the APK without the emulator lanes (to check a build fix cheaply)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '30 2 * * *'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    # Private-repo runners have 2 cores, 7 GB RAM and ~14 GB free disk: the native build for two ABIs ran out of
+    # disk on 12-06 and R8 stalled at the default 2 GB Gradle heap.
+    timeout-minutes: 75
+    env:
+      ABIS: ${{ inputs.abis || 'arm64-v8a,x86_64' }}
+    steps:
+      - name: Free disk space
+        run: |
+          df -h / | tail -1
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost \
+            /usr/share/swift /usr/local/share/powershell /usr/local/julia* /opt/az /usr/share/miniconda || true
+          sudo docker image prune -af > /dev/null 2>&1 || true
+          # extra swap so a memory peak slows the build instead of killing the runner
+          sudo fallocate -l 6G /extra.swap && sudo chmod 600 /extra.swap && sudo mkswap /extra.swap > /dev/null && sudo swapon /extra.swap || true
+          free -m; df -h / | tail -1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+      - run: npm ci
+      - name: Unit tests (template vitest)
+        run: npm test
+      - name: Expo prebuild (android)
+        run: |
+          npx expo prebuild -p android --no-install
+          # 7 GB runner (12-06 run lost the runner to memory starvation): Gradle 3 GB with Kotlin compiled in-process (no
+          # second JVM copying Gradle's heap), at most 2 workers; Metro and clang run beside it.
+          printf '\norg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=768m -XX:+HeapDumpOnOutOfMemoryError\nkotlin.compiler.execution.strategy=in-process\norg.gradle.workers.max=2\norg.gradle.caching=true\n' >> android/gradle.properties
+      - name: Assemble release APK
+        working-directory: android
+        run: |
+          echo "ABIs: $ABIS"
+          # memory, swap and disk every minute, so a slow or killed build shows why
+          ( while true; do echo "[mon] $(date -u +%T) $(free -m | awk '/Mem/{print "mem "$3"/"$2" MB"} /Swap/{print "swap "$3" MB"}' | tr '\n' ' ') disk free $(df -h / | awk 'NR==2{print $4}')"; sleep 60; done ) &
+          MON=$!; trap 'kill $MON 2>/dev/null || true' EXIT
+          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures="$ABIS"
+          df -h / | tail -1
+      - name: Sign with the release key
+        env:
+          KS_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          EXPECTED_SHA256: F3:58:93:A5:08:C6:30:6A:BF:61:E3:6E:D6:FD:DF:3F:56:03:F9:E6:D0:AA:7E:C8:3A:D4:FB:B4:20:40:DF:74
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          umask 077; KS="$RUNNER_TEMP/release.p12"
+          printf '%s' "$KS_B64" | base64 -d > "$KS"
+          "$BT/apksigner" sign --ks "$KS" --ks-type PKCS12 --ks-key-alias exact --ks-pass env:KS_PASS --key-pass env:KS_PASS "$APK"
+          rm -f "$KS"
+          "$BT/apksigner" verify --print-certs "$APK" | tee signing.txt
+          grep -qi "SHA-256 digest: $(echo "$EXPECTED_SHA256" | tr -d ':' | tr 'A-F' 'a-f')" signing.txt
+      - name: No API key in the APK
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/apk-scan"; rm -rf "$D"; mkdir -p "$D"
+          unzip -q android/app/build/outputs/apk/release/app-release.apk -d "$D"
+          hits=$(grep -rEao "CG-[A-Za-z0-9]{20,}|x-cg-pro-api-key|x-cg-demo-api-key|pro-api\.coingecko\.com" "$D" || true)
+          if [ -n "$hits" ]; then
+            printf '%s\n' "$hits" | sed 's/CG-[A-Za-z0-9]*/CG-<redacted>/g' | sort -u > key-scan.txt
+            echo "API key material or direct CoinGecko calls found in the APK:"; cat key-scan.txt; exit 1
+          fi
+          echo "clean: no CoinGecko key pattern, header name or direct API host in $(find "$D" -type f | wc -l) files" | tee key-scan.txt
+      - name: Provenance
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          ls -la "$APK"
+          sha256sum "$APK" | tee apk.sha256
+          node -v > provenance.txt; java -version 2>> provenance.txt; cat android/gradle/wrapper/gradle-wrapper.properties >> provenance.txt
+          git rev-parse HEAD >> provenance.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            apk.sha256
+            provenance.txt
+            signing.txt
+            key-scan.txt
+          retention-days: 14
+
+  e2e:
+    needs: build
+    if: ${{ !inputs.build_only }}
+    uses: ./.github/workflows/e2e.yml
