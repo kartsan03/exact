@@ -2,7 +2,7 @@
 
 ![Exact on Android. Two friends paid a $3 bill in separate shares.](docs/header.png)
 
-[Download the Android APK · v1.0.1](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk) · [Direct mirror](https://exact.cryptobebra.xyz/download) · [Install and try it](#try-it-devnet-no-funds-needed) · [Tour the app](https://exact.cryptobebra.xyz) · [Verify the payment](#mainnet-proof)
+[Download the Android APK · v1.0.1](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk) · [Direct mirror](https://exact.cryptobebra.xyz/download) · [Install and try it](#try-it-devnet-no-funds-needed) · [60-second tour](https://exact.cryptobebra.xyz/#proof) · [Verify the payment](#mainnet-proof)
 
 Scan a bill and split it among up to six people. Each friend can pay in SKR, BONK, JUP, SOL or USDC.
 Exact compares routes and checks the requested mint against CoinGecko before opening the wallet.
@@ -18,7 +18,7 @@ Exact checked that the recipient's USDC balance increased by **exactly 1.00** be
 |                       Try a demo bill                       |                           Try a lookalike request                           |                   Pay on devnet with test tokens                   |
 
 Android 15 emulator, **v1.0.1 build 2**. The first screen uses sample holdings. The second blocks a mainnet
-lookalike before signing. The third shows two devnet payments. The walkthrough uses an earlier build.
+lookalike before signing. The third shows two devnet payments. The web tour shows build 2. The café split animation is illustrative.
 
 **What if the connection drops?** In a [12-second network cut](docs/EVIDENCE_LEDGER.md#build-2-on-android-15),
 Exact left the interrupted payment pending. After restart, Proof showed only the earlier confirmed payment.
@@ -61,9 +61,9 @@ and compare the SHA-256 below.
    **More people**, then **Split into 2 shares**.
 5. To sign a test payment, use a Mobile Wallet Adapter wallet on devnet. Solana Mobile's
    [Fake Wallet](https://github.com/solana-mobile/mobile-wallet-adapter/releases/tag/v2.1.1) is for testing only.
-   Connect and tap **Get test tokens**. Open a share, tap **Pay this on this phone**, choose a token and approve
-   once in the wallet, within about 20 seconds: a devnet payment expires about 36 seconds after Exact prepares it,
-   and Exact then says nothing was sent. Pay the second share with a different token. The split screen marks each
+   Connect and tap **Get test tokens**. Open a share, tap **Pay this on this phone**, choose a token and review the request.
+   Approve once. In testing the payment expired about 36 seconds after preparation. Aim for 20 seconds
+   from the wallet opening. If Exact explicitly says nothing was sent, reopen the share for a fresh request. Pay the second share with a different token. The split screen marks each
    share paid after Exact reads the payment back from the chain. If a payment stays pending, check **Proof** before
    trying again.
 
