@@ -38,9 +38,9 @@ The network test passed all four checks. This single test cannot rule out every 
 | APK size                                                | 100,208,053 bytes (95.57 MiB)                                                                                                             |
 | Signed with the release key                             | `META-INF/EXACT.RSA` (v1) plus APK Signature Scheme v3, signer `CN=Exact app, O=Exact`                                                    |
 | Release certificate SHA-256 (pinned in CI)              | `F3:58:93:A5:08:C6:30:6A:BF:61:E3:6E:D6:FD:DF:3F:56:03:F9:E6:D0:AA:7E:C8:3A:D4:FB:B4:20:40:DF:74`                                         |
-| CI refuses an APK signed by any other key               | `docs/workflows/gate.yml`, step "Sign with the release key" (`apksigner verify --print-certs` + grep)                                  |
-| No CoinGecko key or direct API host in APK              | `docs/workflows/gate.yml`, step "No API key in the APK"                                                                                |
-| Every default gate (nightly and manual) ships both ABIs | `docs/workflows/gate.yml`, input `abis` (default `arm64-v8a,x86_64`)                                                                   |
+| CI refuses an APK signed by any other key               | `docs/workflows/gate.yml`, step "Sign with the release key" (`apksigner verify --print-certs` + grep)                                     |
+| No CoinGecko key or direct API host in APK              | `docs/workflows/gate.yml`, step "No API key in the APK"                                                                                   |
+| Every default gate (nightly and manual) ships both ABIs | `docs/workflows/gate.yml`, input `abis` (default `arm64-v8a,x86_64`)                                                                      |
 
 The release build passed signing, key scanning and unit tests. That run used `build_only` and skipped emulator tests.
 private run Demo capture 48665797004
@@ -75,14 +75,14 @@ accounts in `server/test/`.
 
 ## 4. Home-screen widget and test suites
 
-| Suite                                  | Command                              | Result                                                        |
-| -------------------------------------- | ------------------------------------ | ------------------------------------------------------------- |
-| TypeScript                             | `npx tsc --noEmit`                   | exit 0                                                        |
-| Lint                                   | `npm run lint:check`                 | exit 0                                                        |
-| Formatting                             | `npm run format:check`               | exit 0                                                        |
-| App unit and UI tests                  | `npm test`                           | 204 passed (26 files)                                         |
-| "Spendable now" widget (part of above) | `features/widget/widget.test.tsx`    | included in the 204                                           |
-| Server engine tests                    | `cd server && npm test`              | 68 passed (9 files)                                           |
+| Suite                                  | Command                           | Result                                                        |
+| -------------------------------------- | --------------------------------- | ------------------------------------------------------------- |
+| TypeScript                             | `npx tsc --noEmit`                | exit 0                                                        |
+| Lint                                   | `npm run lint:check`              | exit 0                                                        |
+| Formatting                             | `npm run format:check`            | exit 0                                                        |
+| App unit and UI tests                  | `npm test`                        | 204 passed (26 files)                                         |
+| "Spendable now" widget (part of above) | `features/widget/widget.test.tsx` | included in the 204                                           |
+| Server engine tests                    | `cd server && npm test`           | 68 passed (9 files)                                           |
 | Android 15 demo (v1.0.0)               | `docs/workflows/demo-capture.yml` | 4 clips completed, including payment, split bills and restart |
 
 The widget lives in `features/widget/` (`spendable.ts` computes the amount, `spendable-widget.tsx` renders it).

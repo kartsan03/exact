@@ -53,19 +53,23 @@ and compare the SHA-256 below.
 
 1. Open the APK from **Downloads** and tap **Install**. If Android prompts you, allow installs for the app opening
    this file only if you trust the source. Turn that permission off again afterward.
-2. The app opens in **Devnet test** mode. Tap **Try a demo bill**: a 4.20 USDC cafe bill, ranked against example
-   holdings with live prices, no wallet needed.
-3. Tap **Try a lookalike request**: a real mainnet token that calls itself "USD Coin" but is not the USDC contract
-   CoinGecko lists. Exact stops it and shows the real contract.
-4. Tap **Try a sample receipt**: a photo of a 17.40 EUR cafe bill is read on the Exact server. Check the total, tap
-   **More people**, then **Split into 2 shares**.
-5. To sign a test payment, use a Mobile Wallet Adapter wallet on devnet. Solana Mobile's
-   [Fake Wallet](https://github.com/solana-mobile/mobile-wallet-adapter/releases/tag/v2.1.1) is for testing only.
-   Connect and tap **Get test tokens**. Open a share, tap **Pay this on this phone**, choose a token and review the request.
-   Approve once. In testing the payment expired about 36 seconds after preparation. Aim for 20 seconds
-   from the wallet opening. If Exact explicitly says nothing was sent, reopen the share for a fresh request. Pay the second share with a different token. The split screen marks each
-   share paid after Exact reads the payment back from the chain. If a payment stays pending, check **Proof** before
-   trying again.
+2. Stay in **Devnet test**. Tap **Try a demo bill**. The first screen ranks example holdings for a 4.20 USDC
+   café bill. You can also try **Try a lookalike request** without a wallet to see a blocked USDC imitation.
+3. On the demo bill, tap **Connect wallet** and authorize a Mobile Wallet Adapter wallet on devnet. Both emulator
+   runs used Solana Mobile’s [Fake Wallet](https://github.com/solana-mobile/mobile-wallet-adapter/releases/tag/v2.1.1)
+   (`fakewallet-v1-debug.apk`, testing only). Tap **Get test tokens** if your test balance is empty.
+4. Choose **tSKR** and tap **Pay 4.20 USDC with tSKR**. Check the recipient, amount and network before approving
+   once. Aim for 20 seconds once the wallet opens. Look for **Paid · verified on chain**, then open **Proof**.
+   The 4.20 USDC test receipt should still be there after restarting Exact.
+
+**If approval takes too long.** In testing, the devnet payment expired about 36 seconds after preparation.
+If Exact explicitly says nothing was sent, reopen the bill for a fresh request. If the result is pending, check
+**Proof** and avoid retrying while the outcome is uncertain.
+
+**Then try a split.** Tap **Try a sample receipt**, check the €17.40 total, choose **More people** and
+**Split into 2 shares**. Open a share and tap **Pay this on this phone**. Try a different token for the second
+share. Both [emulator runs](docs/EVIDENCE_LEDGER.md#build-2-on-android-15) verified the single tSKR payment.
+One second share stayed pending in the split test.
 
 Devnet test payments use the live mainnet exact-out quote; a test desk settles the same amounts with test tokens in
 one atomic devnet transaction and pays the fee. Mainnet mode pays with a real swap straight into the payee's USDC
