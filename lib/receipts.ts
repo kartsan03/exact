@@ -77,9 +77,29 @@ async function read<T>(key: string, valid: (v: unknown) => v is T): Promise<T[]>
 }
 export const listReceipts = () => queue.then(() => read(RECEIPTS_KEY, isReceipt))
 export const listPending = () => queue.then(() => read(PENDING_KEY, isRecord))
+export class ExistingPayment extends Error {}
+async function checkReference(id: string, cluster: Mode, waiting: PaymentRecord[]) {
+  const matches = (r: PaymentRecord) => r.id === id && r.cluster === cluster
+  if ((await read(RECEIPTS_KEY, isReceipt)).some(matches))
+    throw new ExistingPayment('This bill is already paid. Open Proof to see the receipt.')
+  if (waiting.some((r) => matches(r) && r.kind === 'pay'))
+    throw new ExistingPayment('This payment is still pending. Check Proof before paying again.')
+}
+export function checkUnpaid(id: string, cluster: Mode) {
+  return serialized(async () => checkReference(id, cluster, await read(PENDING_KEY, isRecord)))
+}
+export function clearExpiredPayment(record: PaymentRecord) {
+  return serialized(async () => {
+    const records = await read(PENDING_KEY, isRecord)
+    const keep = records.filter((r) => r.id !== record.id || r.cluster !== record.cluster || r.kind !== 'pay')
+    await AsyncStorage.setItem(PENDING_KEY, JSON.stringify(keep))
+  })
+}
 export function savePending(record: PaymentRecord) {
   return serialized(async () => {
     const records = await read(PENDING_KEY, isRecord)
+    // Recheck inside the same queue as the write in case two screens signed concurrently.
+    if (record.kind === 'pay') await checkReference(record.id, record.cluster, records)
     await AsyncStorage.setItem(
       PENDING_KEY,
       JSON.stringify([record, ...records.filter((r) => r.id !== record.id)].slice(0, 100)),

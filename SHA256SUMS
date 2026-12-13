@@ -4,8 +4,8 @@ fc292027983dde7045b11582641add2d59c19ee24edbfeaddab7208a862e3e47  ./.gitignore
 b5f8780a8f3dbb24e99da907e7442769d7cb301147666ebfb573f1585bb7a10d  ./.prettierignore
 c1845b5d7d52be4a5d259c384dec59dd4a0f6d16d8207374fc6c339fe44d14c1  ./.prettierrc
 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  ./LICENSE
-ee1155db96d0a38aaa747e7dce9844c2a4b2600c381c3024d4b351cd2b19ae5d  ./PROVENANCE.md
-322a04cf41d0f14b3c7f3dd30c8bd0e9a927b4aaba5d00dbfd75fd73f4af196a  ./README.md
+9d0884f9fa1ea4f376d3b39cc35145e075211ebb9b847ce522bed0138df7ebfc  ./PROVENANCE.md
+083a4e0b02bb7d4adf120c1bc55a4efa290a4796d6a1b362d82e8904000a7375  ./README.md
 47bb2dc37e12d9ace97364f41a764e31a16afab586008b84d95437cadb795dd1  ./THIRD_PARTY_NOTICES.md
 c7aca33e80dab37e10b242b61ec8e95ce59a0355b44ceab86b72c49ef25d6539  ./app.json
 b651f6adde402bbdef3ac890312cd2b87dc74253c3b579449337b89516c47e1a  ./app/(tabs)/_layout.tsx
@@ -47,7 +47,7 @@ b5dd8adb61b9bb5b6387ed3ff30f3dd030b6930319dcdf18dc298b216911e15f  ./constants/co
 63d5abfd80afc130911a5e1f4425c8b11a31e08f34161c729894a7373819e24a  ./constants/flags.ts
 36d88acde8b1f1170e03d20d93a16873c49f7db0f4c07bf32b9a847d98264524  ./constants/theme.test.ts
 dbdefc5090905b699532d92cfc2cb7ad93a1af3548141e55c5a70856e219cc7a  ./constants/theme.ts
-c585d350e46f399406d670c6b6e37fe878dbac6bdd89976016fcb5656155f640  ./docs/EVIDENCE_LEDGER.md
+0aac6b14c7f13720a8eef18d09987b056b793e86b547865c4d58a37f5c1eb6b2  ./docs/EVIDENCE_LEDGER.md
 bb582f8106ced4b499b558d20ac0e4248a4e65e1b3e5fb6074538c35f087310d  ./docs/build-2.tar.gz
 922a63fd1ed61876fc6434aa3460a050e896a080fa10ac7b531796b18492ef61  ./docs/header.png
 081ccbe6d15a03a81cab574af482892ed155a5dc4c05969cbfea7513160baf30  ./docs/screenshots/bill-ocr.png
@@ -96,8 +96,8 @@ d8badc2d7593c4660127f6a77a882caa047eae5181d646d091d212ec3b2c952b  ./features/pay
 1c12a87bbde09539593a92bf914a2c7caae767234e7b08d06bfb98cd6b955617  ./features/pay/receipt-screen.tsx
 fd425fc9121b95fc3164affb327f656fe6520842588d5baf529de16fefd84c2a  ./features/pay/review-screen.test.tsx
 8dcea8010826f232ed7f389a33d1765d4eec2bc8569a2dbd2ade3885d2f15c9f  ./features/pay/review-screen.tsx
-0cd114be24391a9eb9e3cea41e173d71ddf0727dc56e35773f8405819549a95d  ./features/pay/use-pay.test.ts
-7dc65c505564584df22f8ed7b9b75da4a242344b69507c40a1b0f99ce5f35992  ./features/pay/use-pay.ts
+c933512bda0722f653151de54c57120b8ac9bbe7b5482833214e197c8737dc4b  ./features/pay/use-pay.test.ts
+53c087da83cafb98bbfea3d7d6abdcbe8f95868614ed54460ba6833b93c31463  ./features/pay/use-pay.ts
 b1fdd4b1e0eea2f2906cf321b8882c2840665a31b4c36bb5842286fffa037de0  ./features/proof/proof-screen.test.tsx
 52ea1f4ea91d34398b1c48d4078f576b61326f5039acebf43aff8dadaa95b298  ./features/proof/proof-screen.tsx
 2afe0d4a1a8751c395d3d96af436fab20d206b5f4baa71f5f07034c03b5b4b8a  ./features/snap/check-screen.test.tsx
@@ -127,15 +127,15 @@ e7b949a4b84e8c508f77cbb7500ec54628f9248197a504f3a50a4ceca9c673a0  ./lib/notify.t
 a93aef461cc97f4881765cf1cef0c269e8f0df5b145cadd32738ed63864231cc  ./lib/pay-amount.test.ts
 732939b4edf8bc80374af3101583601d7998749a9404a26029260520c8bf975a  ./lib/pay-amount.ts
 bd5b8c61c6e84820772f182b6d434956c44c51b2a8f3ed6aca25697528bd3efb  ./lib/qrcode.d.ts
-49b5dd22b4dd41e5dc92ea392ee7dfd4ccc54052dbc8fc993a252a5da20b94b1  ./lib/receipts.test.ts
-0178b8297f89fceaa7d1fd239fd290815fd9bc994e8fae99ab79562872000368  ./lib/receipts.ts
+8ce6d3a98b422a18bcb286e0b8733ba174e007309fbf39d93f20993601222471  ./lib/receipts.test.ts
+27613d8ad179a3fdad87cf9c29ba365459a25e94d76a98d3c65fad324e6d3ba2  ./lib/receipts.ts
 c3d0a37a7821c6a85ce03cf5a791f3546ba3877cf685fd66a5390d37d1bd5a0f  ./lib/use-reduced-motion.test.tsx
 e547e14820f9d3c85ca8c1d144fbac4587c011ded16614e03fcd6212d9427971  ./lib/use-reduced-motion.ts
 7ea82ed602ef593e3a130bc53b49aa3bd11b1f9e43f144bc364d00d196a99337  ./lib/use-sgt.ts
 ece690c5fdabd406ed62eb50b32390e13b3e834f5949da91036edaea18e92a83  ./metro.config.js
 fcaed3f07a210b0ea0e592cef7d6d8cac96e8c0f46105c1d56230cfc36bb8208  ./og-image.png
 cefe64c1669a04db8b01f80734340bbefcde772369d8958c46db593b13947bd1  ./package-lock.json
-3e99193b6c5a41e254936c87b1c13eebf7c3ddb0adebe83a78cda40f3589b8f8  ./package.json
+994935de6a0bf74644469ff35a9be2f472b01f55203634027b1c78e26c1221b4  ./package.json
 998a41baba866c1b428340904f9c995d8461c36c476e81b88c30fed1f6f6454a  ./polyfill.js
 11b9ba911ab841bc974aeefec275232607adc5766acfd2b12869d0d63adfd995  ./server/.env.example
 c46492f90e908a051978efd6f3b7ac56f47325b9af265b23189216bdadca371d  ./server/api/analyze.ts
@@ -161,7 +161,7 @@ af12838a7b0bfef09b6c21784091825723b0d6696941aa172ce66efcde63f25c  ./server/lib/j
 1250d5800b138eaf411b166336caa7b7e054a53e772ecb425835c58db620f10d  ./server/lib/limits.ts
 47f57790a4feba4a6fcd41b77e3b9be3ea572e12534b0254d8b59fc464cb4756  ./server/lib/mint-risks.ts
 a1ef919c4c335993a763c4a3cfd2d6b999d863b1a0e7ed8113f7217e11c73f80  ./server/lib/ocr.ts
-6c96ec03e1aaeb98f3caf9cf333b7c85a305cab51e306f036bb9f02d94474a94  ./server/lib/pay.ts
+89056d9f1546f08c209bcde6b205673606a9bff70b94a2c4e1bfda5e642c4b52  ./server/lib/pay.ts
 b291b3ac9e348153c692580a483cde38889b2d1605304c9da4c295604d5c063e  ./server/lib/receipt.ts
 bd25ec23963ee32cb4b637f0d8d339040293188e07335b24004b52fe5c2fda91  ./server/lib/rpc.ts
 1c8a1827abb067b0fdae6692517121c31a8c196c583645db16d2faabf7fe3ffa  ./server/lib/sgt.ts
@@ -192,7 +192,7 @@ ee35054964f9a5a7195dffcfa30f5a2524a71cec65f9794e5ec7b56f1378314a  ./server/test/
 aa71616af738ed39a7d1113fd55aa120ef87588f57a302e880ff051cd52f570e  ./server/test/fixtures/sgt-mints.json
 4131178081b875151f9f77e8124e866188f3ec2b5ab26b8df63d609856ecfd70  ./server/test/limits-cache.test.ts
 0db38f5e3e48e8e5d2d86c06b53244935f0f90271e10d76cdce3d447481fdc33  ./server/test/mint-risks.test.ts
-1168555f0b65594100f673677147b1b7228ba109264eb4c4a011ddbc497b8518  ./server/test/pay.test.ts
+48efe4d8671bd4875b61d4bb748ca1bf8e77efc3506b4c1f67e9c7dded154708  ./server/test/pay.test.ts
 9cf30ab4aa8775bd2bfea81bac265f05b608f082c2c311237a7b5e77c2dbe21e  ./server/test/receipt.test.ts
 0845d146f3c99aebfb9f29efbb68e2f63b1932a7ff268d948a1dc00493180266  ./server/test/send.test.ts
 c6f7536a34ff49556b1c70988cb57fa62f3bcbbee093445ab9882248d5477f9d  ./server/test/sgt.test.ts

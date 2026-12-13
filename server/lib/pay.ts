@@ -243,11 +243,16 @@ export async function verifyPayment(p: { link: string; cluster: Cluster }): Prom
   const conn = connection(p.cluster)
   const sigs = await conn.getSignaturesForAddress(new PublicKey(req.reference[0]), { limit: 10 }, 'confirmed')
   const checkedAt = new Date().toISOString()
-  if (sigs.length === 0) return { status: 'pending', signature: null, payeeReceivedRaw: null, expectedRaw: expected.toString(), explorer: null, checkedAt }
+  let awaitingDetails = sigs.length === 0
   for (const s of sigs) {
     if (s.err) continue
     const tx = await conn.getTransaction(s.signature, { maxSupportedTransactionVersion: 0, commitment: 'confirmed' })
-    if (!tx?.meta || tx.meta.err) continue
+    // A signature can be visible before the RPC has indexed its balance changes.
+    if (!tx?.meta) {
+      awaitingDetails = true
+      continue
+    }
+    if (tx.meta.err) continue
     const pre = tx.meta.preTokenBalances ?? []
     const post = tx.meta.postTokenBalances ?? []
     const amt = (arr: typeof pre) =>
@@ -266,5 +271,6 @@ export async function verifyPayment(p: { link: string; cluster: Cluster }): Prom
       chain: { slot: tx.slot, payeeBeforeRaw: before.toString(), payeeAfterRaw: after.toString() },
     }
   }
+  if (awaitingDetails) return { status: 'pending', signature: null, payeeReceivedRaw: null, expectedRaw: expected.toString(), explorer: null, checkedAt }
   return { status: 'failed', signature: sigs[0].signature, payeeReceivedRaw: null, expectedRaw: expected.toString(), explorer: null, checkedAt }
 }

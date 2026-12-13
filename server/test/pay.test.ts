@@ -22,7 +22,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { clearCache } from '../lib/cache.ts'
 import { toError } from '../lib/http.ts'
 import type { Ix, JupQuote, SwapInstructions } from '../lib/jup.ts'
-import { assembleMainnetTx, buildPayment } from '../lib/pay.ts'
+import { assembleMainnetTx, buildPayment, verifyPayment } from '../lib/pay.ts'
 import { USDC } from '../lib/tokens.ts'
 
 type Capture = {
@@ -164,6 +164,8 @@ describe('assembleMainnetTx', () => {
 
 const skrParams = fixtureParams(skr)
 const rpc = {
+  getSignaturesForAddress: vi.fn(),
+  getTransaction: vi.fn(),
   getAddressLookupTable: vi.fn(async (key: PublicKey) => ({ value: skrParams.alts.find((alt) => alt.key.equals(key)) ?? null })),
   getLatestBlockhash: vi.fn(async () => ({ blockhash: skrParams.blockhash, lastValidBlockHeight: 456239871 })),
   simulateTransaction: vi.fn<(tx: VersionedTransaction, config: SimulateTransactionConfig) => Promise<RpcResponseAndContext<SimulatedTransactionResponse>>>(),
@@ -372,5 +374,21 @@ describe('buildPayment on mainnet', () => {
     await vi.advanceTimersByTimeAsync(1)
     await expect(result).resolves.toMatchObject({ simulated: false, how: 'transfer', payRaw: '4200000' })
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+})
+
+describe('payment verification during RPC lag', () => {
+  it('waits for transaction details and then confirms the recipient balance change', async () => {
+    rpc.getSignaturesForAddress.mockResolvedValue([{ signature: 'second', err: null }])
+    const balance = (amount: string) => ({ mint: USDC, owner: skr.payee, uiTokenAmount: { amount } })
+    rpc.getTransaction.mockResolvedValueOnce(null).mockResolvedValueOnce({
+      slot: 2, meta: { err: null, preTokenBalances: [balance('1500000')], postTokenBalances: [balance('5700000')] },
+    })
+    expect(await verifyPayment(input)).toMatchObject({ status: 'pending', payeeReceivedRaw: null })
+    expect(await verifyPayment(input)).toMatchObject({ status: 'confirmed', payeeReceivedRaw: '4200000' })
+  })
+  it('still reports an explicit chain failure', async () => {
+    rpc.getSignaturesForAddress.mockResolvedValue([{ signature: 'second', err: { InstructionError: [0, 1] } }])
+    expect(await verifyPayment(input)).toMatchObject({ status: 'failed' })
   })
 })

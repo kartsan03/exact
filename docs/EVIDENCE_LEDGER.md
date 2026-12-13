@@ -80,9 +80,9 @@ accounts in `server/test/`.
 | TypeScript                             | `npx tsc --noEmit`                | exit 0                                                        |
 | Lint                                   | `npm run lint:check`              | exit 0                                                        |
 | Formatting                             | `npm run format:check`            | exit 0                                                        |
-| App unit and UI tests                  | `npm test`                        | 204 passed (26 files)                                         |
+| App unit and UI tests                  | `npm test`                        | 208 passed (26 files)                                         |
 | "Spendable now" widget (part of above) | `features/widget/widget.test.tsx` | included in the 204                                           |
-| Server engine tests                    | `cd server && npm test`           | 68 passed (9 files)                                           |
+| Server engine tests                    | `cd server && npm test`           | 70 passed (9 files)                                           |
 | Android 15 demo (v1.0.0)               | `docs/workflows/demo-capture.yml` | 4 clips completed, including payment, split bills and restart |
 
 The widget lives in `features/widget/` (`spendable.ts` computes the amount, `spendable-widget.tsx` renders it).

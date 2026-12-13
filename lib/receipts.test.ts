@@ -64,3 +64,9 @@ describe('receipts', () => {
     expect(receipts[0].seeker).toBe(true)
   })
 })
+
+it('only allows one concurrent send reservation for a reference', async () => {
+  const result = await Promise.allSettled([savePending(record), savePending(record)])
+  expect(result.map((r) => r.status)).toEqual(['fulfilled', 'rejected'])
+  expect(await listPending()).toEqual([record])
+})

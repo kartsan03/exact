@@ -2,7 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Base64 } from 'js-base64'
 import * as api from '@/lib/api'
 import type { Analysis, Built, PayOption, Verification } from '@/lib/api-types'
-import { PaymentRecord, savePending, saveReceipt } from '@/lib/receipts'
+import {
+  checkUnpaid,
+  clearExpiredPayment,
+  ExistingPayment,
+  PaymentRecord,
+  savePending,
+  saveReceipt,
+} from '@/lib/receipts'
 import { spent } from '@/lib/pay-amount'
 import { copy } from '@/constants/copy'
 import { flags } from '@/constants/flags'
@@ -45,8 +52,12 @@ export async function runPayment(
       throw new Error('This token cannot be used for this bill.')
     const cluster = input.analysis.cluster
     update({ stage: 'preparing' })
+    const id = input.analysis.request.reference[0]
+    if (!id) throw new Error('This bill has no payment reference.')
+    await checkUnpaid(id, cluster)
     built = await deps.build({ link: input.link, payer: input.payer, payMint: input.option.mint, cluster })
     if (built.cluster !== cluster) throw new Error('The payment network changed. Review the bill again.')
+    if (built.reference[0] !== id) throw new Error('The bill reference changed. Review the bill again.')
     update({ stage: 'approving' })
     let signed: Uint8Array[]
     try {
@@ -78,6 +89,16 @@ export async function runPayment(
     try {
       await deps.send({ tx, cluster })
     } catch (error) {
+      // Only a definitive first-attempt preflight rejection can release this reference.
+      if (
+        error instanceof api.ApiError &&
+        error.status === 400 &&
+        error.message === 'Approval took too long. Nothing was sent. Try again.'
+      ) {
+        await clearExpiredPayment(record)
+        submitted = false
+        throw error
+      }
       if (!(error instanceof api.ApiError) || error.status !== 0) throw error
       // No answer (network or timeout): the payment may or may not have reached the chain. Send the same signed
       // transaction once more (the chain never runs one signature twice), then look it up by its reference either way.
@@ -105,7 +126,7 @@ export async function runPayment(
     }
     throw new Error(copy.timeout)
   } catch (error) {
-    update({ stage: 'error', message: formatError(error), submitted })
+    update({ stage: 'error', message: formatError(error), submitted: submitted || error instanceof ExistingPayment })
     return null
   }
 }

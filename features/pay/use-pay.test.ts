@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import { runPayment, PayState } from './use-pay'
 import { Analysis, Built, Verification } from '@/lib/api-types'
-import { saveReceipt } from '@/lib/receipts'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import { savePending, listPending, listReceipts, saveReceipt } from '@/lib/receipts'
 import analysisFixture from '@/test/fixtures/analyze_devnet_wallet.json'
 import builtFixture from '@/test/fixtures/build_devnet_tskr.json'
 import confirmedFixture from '@/test/fixtures/verify_confirmed.json'
@@ -122,4 +123,58 @@ describe('payment state machine', () => {
     )
     expect(deps.build).not.toHaveBeenCalled()
   })
+})
+
+it('blocks a reopened share after timeout and after Proof recovers it, while allowing a different share', async () => {
+  await AsyncStorage.clear()
+  const first = setup()
+  const storage = { pending: savePending, receipt: saveReceipt }
+  first.deps.verify.mockResolvedValue(pendingFixture.response as Verification)
+  await runPayment(input, { ...first.deps, ...storage }, first.update)
+  const [record] = await listPending()
+  expect(record.kind).toBe('pay')
+  const reopened = setup()
+  const payAgain = () => runPayment(input, { ...reopened.deps, ...storage }, reopened.update)
+  await payAgain()
+  expect(reopened.states.at(-1)).toMatchObject({ stage: 'error', submitted: true })
+  expect(reopened.deps.signTransactions).not.toHaveBeenCalled()
+  await saveReceipt(record, confirmedFixture.response as Verification)
+  await payAgain()
+  expect(reopened.deps.send).not.toHaveBeenCalled()
+  expect(await listPending()).toEqual([])
+  const reference = [input.payer]
+  const other = {
+    ...input,
+    link: input.link.replace(record.id, input.payer),
+    analysis: { ...analysis, request: { ...analysis.request, reference } },
+  }
+  reopened.deps.build.mockResolvedValueOnce({ ...builtFixture.response, reference } as Built)
+  await savePending({ ...record, id: input.payer, kind: 'charge', link: other.link, spend: null })
+  await runPayment(other, { ...reopened.deps, ...storage }, reopened.update)
+  expect(reopened.deps.send).toHaveBeenCalledOnce()
+  expect(await listReceipts()).toHaveLength(2)
+  await AsyncStorage.clear()
+})
+
+it('only releases an expired first send, never a retry after a lost response', async () => {
+  await AsyncStorage.clear()
+  const expired = new ApiError(400, 'bad_request', 'Approval took too long. Nothing was sent. Try again.')
+  const { deps, states, update } = setup()
+  deps.send.mockRejectedValueOnce(expired)
+  await runPayment(input, { ...deps, pending: savePending }, update)
+  expect(states.at(-1)?.submitted).toBe(false)
+  expect(await listPending()).toEqual([])
+  deps.send.mockRejectedValueOnce(new ApiError(0, 'timeout', 'Timeout')).mockRejectedValueOnce(expired)
+  deps.verify.mockResolvedValue(pendingFixture.response as Verification)
+  await runPayment(input, { ...deps, pending: savePending }, update)
+  expect(states.at(-1)?.submitted).toBe(true)
+  expect(await listPending()).toHaveLength(1)
+  await AsyncStorage.clear()
+})
+
+it('rejects a changed share reference before signing', async () => {
+  const { deps, update } = setup()
+  deps.build.mockResolvedValueOnce({ ...builtFixture.response, reference: [input.payer] } as Built)
+  await runPayment(input, deps, update)
+  expect(deps.signTransactions).not.toHaveBeenCalled()
 })

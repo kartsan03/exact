@@ -1,10 +1,15 @@
 # Exact
 
+Photograph a bill on Android. Friends pay in different tokens, and Exact checks how much USDC reached the recipient.
+
 ![Exact on Android. Two friends paid a $3 bill in separate shares.](docs/header.png)
 
 [Download the Android APK · v1.0.1](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk) · [Direct mirror](https://exact.cryptobebra.xyz/download) · [Install and try it](#try-it-devnet-no-funds-needed) · [60-second tour](https://exact.cryptobebra.xyz/#proof) · [Verify the payment](#mainnet-proof)
 
-Scan a bill and split it among up to six people. Each friend can pay in SKR, BONK, JUP, SOL or USDC.
+**First payment** · In Devnet test, open **Try a demo bill**, connect a test wallet and choose **tSKR**.
+Approve the 4.20 USDC bill once. Check the receipt in **Proof**. [Full walkthrough](#try-it-devnet-no-funds-needed).
+
+Split a bill among up to six friends using SKR, BONK, JUP, SOL or USDC.
 Exact compares routes and checks the requested mint against CoinGecko before opening the wallet.
 
 **What counts as paid?** In one [mainnet payment](#mainnet-proof), the sender spent **122.05 SKR**.
@@ -22,17 +27,20 @@ lookalike before signing. The third shows two devnet payments. The web tour show
 
 **What if the connection drops?** In a [12-second network cut](docs/EVIDENCE_LEDGER.md#build-2-on-android-15),
 Exact left the interrupted payment pending. After restart, Proof showed only the earlier confirmed payment.
-Check Proof before retrying.
+If the result is uncertain, check Proof and avoid paying again.
+
+The source now checks locally saved payments before signing and waits for missing transaction details.
+These changes are covered by fixture tests. The linked build 2 APK predates them.
 
 ## Verify the build and payment
 
-| Check              | How                                                                        | Expected               |
-| ------------------ | -------------------------------------------------------------------------- | ---------------------- |
-| Clean build        | `npm ci && npx tsc --noEmit && npm run lint:check && npm run format:check` | exit 0                 |
-| App + widget tests | `npm test`                                                                 | 204 passed             |
-| Engine tests       | `cd server && npm ci && npm test`                                          | 68 passed              |
-| Mainnet payment    | [transaction](#mainnet-proof)                                              | 122.05 SKR → 1.00 USDC |
-| Signed APK         | SHA-256 in [Try it](#try-it-devnet-no-funds-needed)                        | `6856940e…7ed4aa`      |
+| Check              | How                                                                         | Expected               |
+| ------------------ | --------------------------------------------------------------------------- | ---------------------- |
+| Clean build        | `npm ci && npm run typecheck && npm run lint:check && npm run format:check` | exit 0                 |
+| App + widget tests | `npm test`                                                                  | 208 passed             |
+| Engine tests       | `cd server && npm ci && npm test`                                           | 70 passed              |
+| Mainnet payment    | [transaction](#mainnet-proof)                                               | 122.05 SKR → 1.00 USDC |
+| Signed APK         | SHA-256 in [Try it](#try-it-devnet-no-funds-needed)                         | `6856940e…7ed4aa`      |
 
 Every claim (mainnet proof, signing, hard stops) is indexed with its file in
 [docs/EVIDENCE_LEDGER.md](docs/EVIDENCE_LEDGER.md).
@@ -159,12 +167,12 @@ tests are new.
 
 ## Setup
 
-App (Expo, React Native 0.88):
+Use Node 22. For the Expo app, React Native 0.88 also needs the Android SDK and a JDK to compile a native build.
 
 ```bash
 npm ci
 cp .env.example .env            # optional: point EXPO_PUBLIC_API_URL at your own server
-npx expo prebuild -p android
+npm run android:build
 cd android && ./gradlew assembleRelease
 ```
 
