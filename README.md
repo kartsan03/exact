@@ -34,6 +34,8 @@ These changes are covered by fixture tests. The linked build 2 APK predates them
 
 ## Verify the build and payment
 
+![Exact architecture, CoinGecko proxy, and mainnet balance-delta proof](docs/proof-summary.png)
+
 | Check              | How                                                                         | Expected               |
 | ------------------ | --------------------------------------------------------------------------- | ---------------------- |
 | Clean build        | `npm ci && npm run typecheck && npm run lint:check && npm run format:check` | exit 0                 |
