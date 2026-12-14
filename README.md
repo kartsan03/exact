@@ -4,7 +4,7 @@ Photograph a bill on Android. Friends pay in different tokens, and Exact checks 
 
 ![Exact on Android. Two friends paid a $3 bill in separate shares.](docs/header.png)
 
-[Download the Android APK · v1.0.1](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk) · [Direct mirror](https://exact.cryptobebra.xyz/download) · [Install and try it](#try-it-devnet-no-funds-needed) · [60-second tour](https://exact.cryptobebra.xyz/#proof) · [Verify the payment](#mainnet-proof)
+[Watch 44s demo](https://youtu.be/a3xK8qPd0VQ) · [Download the Android APK · v1.0.1](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk) · [Direct mirror](https://exact.cryptobebra.xyz/download) · [Install and try it](#try-it-devnet-no-funds-needed) · [60-second tour](https://exact.cryptobebra.xyz/#proof) · [Verify the payment](#mainnet-proof)
 
 **First payment** · In Devnet test, open **Try a demo bill**, connect a test wallet and choose **tSKR**.
 Approve the 4.20 USDC bill once. Check the receipt in **Proof**. [Full walkthrough](#try-it-devnet-no-funds-needed).
