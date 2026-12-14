@@ -12,8 +12,15 @@ Approve the 4.20 USDC bill once. Check the receipt in **Proof**. [Full walkthrou
 Split a bill among up to six friends using SKR, BONK, JUP, SOL or USDC.
 Exact compares routes and checks the requested mint against CoinGecko before opening the wallet.
 
-**What counts as paid?** In one [mainnet payment](#mainnet-proof), the sender spent **122.05 SKR**.
-Exact checked that the recipient's USDC balance increased by **exactly 1.00** before marking the bill paid.
+**What counts as paid?** In [one mainnet payment](#mainnet-proof), the sender spent **122.05 SKR**.
+Exact verified that the recipient's balance rose by **exactly 1.00 USDC**.
+
+**Signed APK · v1.0.1 build 2** · [Android 15 emulator results](docs/EVIDENCE_LEDGER.md#build-2-on-android-15)
+
+- **Devnet split.** Lane A passed **17/17** payment checks. Both tSKR and tBONK receipts survived a restart.
+  Lane B passed **14/17**. The second share stayed pending.
+- **12-second outage.** A separate test passed **4/4** checks. [Proof after restart](docs/screenshots/proof-after-restart.png)
+  showed one earlier receipt and one pending payment. The devnet check found no second payment.
 
 ## Try three things without spending money
 
@@ -25,12 +32,9 @@ Exact checked that the recipient's USDC balance increased by **exactly 1.00** be
 Android 15 emulator, **v1.0.1 build 2**. The first screen uses sample holdings. The second blocks a mainnet
 lookalike before signing. The third shows two devnet payments. The web tour shows build 2. The café split animation is illustrative.
 
-**What if the connection drops?** In a [12-second network cut](docs/EVIDENCE_LEDGER.md#build-2-on-android-15),
-Exact left the interrupted payment pending. After restart, Proof showed only the earlier confirmed payment.
-If the result is uncertain, check Proof and avoid paying again.
-
-The source now checks locally saved payments before signing and waits for missing transaction details.
-These changes are covered by fixture tests. The linked build 2 APK predates them.
+**If a payment stays pending**, check **Proof** before paying again. The [newer source](PROVENANCE.md)
+also checks saved payment references before signing and waits for missing transaction details.
+Fixture tests cover those changes. The signed build 2 APK predates them.
 
 ## Verify the build and payment
 
@@ -78,8 +82,7 @@ If Exact explicitly says nothing was sent, reopen the bill for a fresh request. 
 
 **Then try a split.** Tap **Try a sample receipt**, check the €17.40 total, choose **More people** and
 **Split into 2 shares**. Open a share and tap **Pay this on this phone**. Try a different token for the second
-share. Both [emulator runs](docs/EVIDENCE_LEDGER.md#build-2-on-android-15) verified the single tSKR payment.
-One second share stayed pending in the split test.
+share. Open **Proof** after restarting Exact and check for a receipt for each share.
 
 Devnet test payments use the live mainnet exact-out quote; a test desk settles the same amounts with test tokens in
 one atomic devnet transaction and pays the fee. Mainnet mode pays with a real swap straight into the payee's USDC
@@ -197,9 +200,9 @@ deployment: answer, lookalike stop, test tokens, build, sign, send, verify.
 
 - `npm test` (app) and `cd server && npm test` (engine: link parsing, exact amounts, caps, ranking, lookalike check,
   issuer settings read from saved mainnet mint accounts, bill reading including a real OCR run on the sample receipt).
-- The original private CI workflow includes two API-35 emulator lanes using the official Fake Wallet. The build 2 run was build-only and skipped these checks. The full suite covers 17 payment
-  checks (demo, lookalike stop, test tokens, verified devnet payment, restart, decline, Charge, a two-token split, the
-  sample receipt) and the template's 11 wallet checks.
+- The original build job skipped emulator tests. On Dec 12, [separate runs](docs/EVIDENCE_LEDGER.md#build-2-on-android-15)
+  installed the same signed APK. Run `48970601361` tested payments and the template wallet in two lanes.
+  Run `48979666321` tested a network outage during payment.
 
 ## License
 

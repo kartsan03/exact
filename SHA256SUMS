@@ -5,7 +5,7 @@ b5f8780a8f3dbb24e99da907e7442769d7cb301147666ebfb573f1585bb7a10d  ./.prettierign
 c1845b5d7d52be4a5d259c384dec59dd4a0f6d16d8207374fc6c339fe44d14c1  ./.prettierrc
 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  ./LICENSE
 9d0884f9fa1ea4f376d3b39cc35145e075211ebb9b847ce522bed0138df7ebfc  ./PROVENANCE.md
-dea11735206782297a9c92a21bfcb3b340ecfaefd7857b4c33d1159ceeb4ba94  ./README.md
+fd00be0ba2d10d9802bd9df1af42e7cdeffeba893c39909b71ccf5fd9ebd29fe  ./README.md
 47bb2dc37e12d9ace97364f41a764e31a16afab586008b84d95437cadb795dd1  ./THIRD_PARTY_NOTICES.md
 c7aca33e80dab37e10b242b61ec8e95ce59a0355b44ceab86b72c49ef25d6539  ./app.json
 b651f6adde402bbdef3ac890312cd2b87dc74253c3b579449337b89516c47e1a  ./app/(tabs)/_layout.tsx
@@ -47,12 +47,13 @@ b5dd8adb61b9bb5b6387ed3ff30f3dd030b6930319dcdf18dc298b216911e15f  ./constants/co
 63d5abfd80afc130911a5e1f4425c8b11a31e08f34161c729894a7373819e24a  ./constants/flags.ts
 36d88acde8b1f1170e03d20d93a16873c49f7db0f4c07bf32b9a847d98264524  ./constants/theme.test.ts
 dbdefc5090905b699532d92cfc2cb7ad93a1af3548141e55c5a70856e219cc7a  ./constants/theme.ts
-0aac6b14c7f13720a8eef18d09987b056b793e86b547865c4d58a37f5c1eb6b2  ./docs/EVIDENCE_LEDGER.md
+e06e90419fd15af1d5aae4128d5a3d1b23550b245ffb00c9c05618c8465f8201  ./docs/EVIDENCE_LEDGER.md
 bb582f8106ced4b499b558d20ac0e4248a4e65e1b3e5fb6074538c35f087310d  ./docs/build-2.tar.gz
 922a63fd1ed61876fc6434aa3460a050e896a080fa10ac7b531796b18492ef61  ./docs/header.png
 040cd2b02aefe21c217cd7f5c4dbc3c2b0681ab3573fb3ac513a6b2d2d3dc8dc  ./docs/proof-summary.png
 081ccbe6d15a03a81cab574af482892ed155a5dc4c05969cbfea7513160baf30  ./docs/screenshots/bill-ocr.png
 f1f4221d17d90a8c11aed97ecaf90c3db2c508e087e7313ebdc619620f7d5165  ./docs/screenshots/lookalike-stop.png
+781735154358b888ab620b479ce43704e4c27bb873198c727032a438ad463572  ./docs/screenshots/proof-after-restart.png
 ad0f560097e53cb94d9c5f8ae368295dc23b715ed18250c26633ee7021138d5c  ./docs/screenshots/ranked-tokens.png
 243e71ab7be261cb1e771393ef297d45c22efa4912392cf73141db3b180d87f6  ./docs/screenshots/split-verified.png
 e0d28e4901950d65a6a1a7c407679a438d33a2478c1c8052ebbabe879a4555e3  ./docs/workflows/demo-capture.yml

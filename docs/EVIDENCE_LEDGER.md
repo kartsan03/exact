@@ -14,19 +14,32 @@ private run Android gate 48654207975.
 
 ### Build 2 on Android 15
 
-The README screens and [bill scan](screenshots/bill-ocr.png) come from lane A of the Dec 12 emulator check
-(run 48970601361, API 35, release hash below). The split uses devnet tokens. The lookalike example reads
-a mainnet mint without signing. The real payment above was a separate run.
+On Dec 12, both lanes of run `48970601361` and the outage test in run `48979666321` installed the
+[same signed APK](#2-release-apk-signing-and-app-identity). All three logs record the release SHA-256.
+The split used devnet tokens. The mainnet transaction above documents a separate, single payment.
 
-| Test                         | Observed outcome                                                                                                                                                                    |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Payment checks, lane A       | 17 of 17 passed. A separate template wallet check failed.                                                                                                                           |
-| Payment checks, lane B       | 14 of 17 passed. A BONK share stayed unconfirmed for 90 s, so both later split checks failed too.                                                                                   |
-| Approval timeout             | The devnet blockhash expired before broadcast. A fresh request was needed.                                                                                                          |
-| Network cut, run 48979666321 | One payment confirmed first. A 12-second outage covered the next send and retry. After restart there was one receipt and a pending entry. The devnet check found no second payment. |
+**Two-token split · run `48970601361`**. The overall run failed. The payment and template wallet suites scored separately.
 
-The pending entry can persist even when nothing landed. Inspect it in Proof before paying again.
-The network test passed all four checks. This single test cannot rule out every connection failure.
+| Lane | Payment checks | Template wallet checks         | Split result                                                                                                   |
+| ---- | -------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| A    | 17/17          | 10/11 (invalid payload failed) | [Both shares verified](screenshots/split-verified.png). The tSKR and tBONK receipts survived a restart.        |
+| B    | 14/17          | 11/11                          | The tBONK share remained unconfirmed after 90 seconds. The two checks that required both receipts also failed. |
+
+Lane A also produced the [bill scan](screenshots/bill-ocr.png) and the lookalike example, which reads a mainnet mint
+without signing.
+
+**12-second outage · run `48979666321` · 4/4 checks passed**
+
+1. The wallet connected with devnet test tokens.
+2. The first payment confirmed on chain after a two-second approval.
+3. The network went offline during the next send and retry. Exact left that payment pending.
+4. [Proof after restart](screenshots/proof-after-restart.png) showed one 4.20 USDC receipt and one pending entry.
+
+The devnet check found only the first payment to the recipient. This result covers one outage.
+Check **Proof** before paying again if an entry stays pending.
+
+In the earlier delayed-approval test (`48974995409`), the devnet blockhash expired before broadcast.
+That test required a fresh request and never reached the network interruption.
 
 ## 2. Release APK, signing and app identity
 
@@ -43,7 +56,7 @@ The network test passed all four checks. This single test cannot rule out every 
 | Every default gate (nightly and manual) ships both ABIs | `docs/workflows/gate.yml`, input `abis` (default `arm64-v8a,x86_64`)                                                                      |
 
 The release build passed signing, key scanning and unit tests. That run used `build_only` and skipped emulator tests.
-private run Demo capture 48665797004
+The separate private demo capture run 48665797004
 used v1.0.0 from build `48603936737` (`9546d5e`). The only changes between that source and v1.0.1 were
 the version fields in `app.json` and the recording workflow. The recorder put Exact on the Android idle allowlist
 to keep the connection open during wallet approval. On a restricted device, a slow approval can be followed by
@@ -81,7 +94,7 @@ accounts in `server/test/`.
 | Lint                                   | `npm run lint:check`              | exit 0                                                        |
 | Formatting                             | `npm run format:check`            | exit 0                                                        |
 | App unit and UI tests                  | `npm test`                        | 208 passed (26 files)                                         |
-| "Spendable now" widget (part of above) | `features/widget/widget.test.tsx` | included in the 204                                           |
+| "Spendable now" widget (part of above) | `features/widget/widget.test.tsx` | included in the app total                                     |
 | Server engine tests                    | `cd server && npm test`           | 70 passed (9 files)                                           |
 | Android 15 demo (v1.0.0)               | `docs/workflows/demo-capture.yml` | 4 clips completed, including payment, split bills and restart |
 
