@@ -6,11 +6,11 @@ private run Android gate 48654207975.
 
 ## 1. Mainnet payment proof
 
-| Claim                                                                      | Evidence                                                                                                                                                  |
-| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| One real exact-out payment: 122.05 SKR in, exactly 1.00 USDC to the payee  | [transaction on Solana Explorer](https://explorer.solana.com/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY) |
-| Settled as one signature, found by its Solana Pay reference                | Same transaction; verified by the payee's USDC balance change, not by a "sent" message                                                                    |
-| Anyone can repeat it from a funded wallet; dry run unless `--go` is passed | `server/scripts/mainnet-proof.ts`                                                                                                                         |
+| Claim                                                                      | Evidence                                                                                                                                                                                                                                                               |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One real exact-out payment: 122.05 SKR in, exactly 1.00 USDC to the payee  | [Solana Explorer](https://explorer.solana.com/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY) · [Solscan](https://solscan.io/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY) |
+| Settled as one signature, found by its Solana Pay reference                | Same transaction; verified by the payee's USDC balance change, not by a "sent" message                                                                                                                                                                                 |
+| Anyone can repeat it from a funded wallet; dry run unless `--go` is passed | `server/scripts/mainnet-proof.ts`                                                                                                                                                                                                                                      |
 
 ### Build 2 on Android 15
 
@@ -20,22 +20,22 @@ The split used devnet tokens. The mainnet transaction above documents a separate
 
 **Two-token split · run `48970601361`**. The overall run failed. The payment and template wallet suites scored separately.
 
-| Lane | Payment checks | Template wallet checks         | Split result                                                                                                   |
-| ---- | -------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| A    | 17/17          | 10/11 (invalid payload failed) | [Both shares verified](screenshots/split-verified.png). The tSKR and tBONK receipts survived a restart.        |
-| B    | 14/17          | 11/11                          | The tBONK share remained unconfirmed after 90 seconds. The two checks that required both receipts also failed. |
+| Lane | Payment checks | Template wallet checks         | Split result                                                                                                   | Log excerpt                                        |
+| ---- | -------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| A    | 17/17          | 10/11 (invalid payload failed) | [Both shares verified](screenshots/split-verified.png). The tSKR and tBONK receipts survived a restart.        | [Lane A summary](evidence/build2-split-lane-a.txt) |
+| B    | 14/17          | 11/11                          | The tBONK share remained unconfirmed after 90 seconds. The two checks that required both receipts also failed. | [Lane B summary](evidence/build2-split-lane-b.txt) |
 
 Lane A also produced the [bill scan](screenshots/bill-ocr.png) and the lookalike example, which reads a mainnet mint
 without signing.
 
-**12-second outage · run `48979666321` · 4/4 checks passed**
+**12-second outage · run `48979666321` · 4/4 checks passed** ([summary log](evidence/build2-outage-48979666321.txt))
 
 1. The wallet connected with devnet test tokens.
 2. The first payment confirmed on chain after a two-second approval.
 3. The network went offline during the next send and retry. Exact left that payment pending.
 4. [Proof after restart](screenshots/proof-after-restart.png) showed one 4.20 USDC receipt and one pending entry.
 
-The devnet check found only the first payment to the recipient. This result covers one outage.
+The devnet check found only the first payment to the recipient. On devnet, Charge and Split requests pay a shared demo wallet (`n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh`) so anyone can test end-to-end on one phone (`features/charge/use-bill-creation.ts`, `server/lib/bills.ts`); in Mainnet mode, Charge and Split pay the connected wallet directly. This outage result covers one interruption.
 Check **Proof** before paying again if an entry stays pending.
 
 In the earlier delayed-approval test (`48974995409`), the devnet blockhash expired before broadcast.

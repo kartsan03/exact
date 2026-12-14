@@ -1,0 +1,39 @@
+Run: 48979666321 (12-second network outage · Android 15 emulator · Exact v1.0.1 build 2)
+APK SHA-256 logged by runner:
+2026-12-12T13:26:43.3846739Z 6856940ebf48e6aad373fb246fcd50b2089b716bbc3a50d0c305e741c57ed4aa  apk/android/app/build/outputs/apk/release/app-release.apk
+
+=== approval 2s after the wallet shows, network cut 12s from the approval ===
+         network gate: API host resolves
+  PASS   D0. connected with devnet test tokens
+         wallet open at 13:31:54, waiting 2s
+         approved at 13:31:59.306
+  PASS   D1. 2-second approval is verified on chain
+         wallet open at 13:32:50, waiting 2s
+         approved at 13:32:55.322
+         network off at 13:32:55.389
+         network on at 13:33:07.434
+         outcome after the drop: pending (wallet reopened: 0)
+  PASS   D2. network cut during the send: honest pending state, no new payment
+         receipts in Proof after restart: 1 (verified in-app: 1)
+         seen: content-desc="1 receipt"
+         seen: content-desc="Check payment · 12/12/2026, 1:32:55 PM"
+         seen: text="1 receipt"
+         seen: text="Check payment · 12/12/2026, 1:32:55 PM"
+         seen: text="Payment to check · Devnet test"
+         seen: text="Pending"
+         seen: text="Proof of payment"
+         seen: text="Read from Solana mainnet. Nothing is sent or signed."
+         seen: text="Receipts"
+  PASS   D3. Proof after restart shows 1 receipt(s), no duplicate
+=== 4 passed, 0 failed ===
+
+=== devnet check ===
+Devnet check 13:36Z: payee n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh had exactly one payment in 13:25-13:40Z: 13:32:02 62UUdhakt221a2Nwuvr3... (D1). Nothing after the 13:32:55 network cut.
+
+=== timing ===
+install_s=40
+launch_to_screen_s=16
+pay_s=309
+e2e_s=313
+total_s=369
+rc=0

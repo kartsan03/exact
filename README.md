@@ -9,6 +9,8 @@ Photograph a bill on Android. Friends pay in different tokens, and Exact checks 
 **First payment** · In Devnet test, open **Try a demo bill**, connect a test wallet and choose **tSKR**.
 Approve the 4.20 USDC bill once. Check the receipt in **Proof**. [Full walkthrough](#try-it-devnet-no-funds-needed).
 
+The film shows a $3 devnet split. Your first try is the 4.20 USDC café bill, then the €17.40 sample receipt. The one real-money payment is 122.05 SKR → 1.00 USDC on mainnet.
+
 Split a bill among up to six friends using SKR, BONK, JUP, SOL or USDC.
 Exact compares routes and checks the requested mint against CoinGecko before opening the wallet.
 
@@ -40,13 +42,13 @@ Fixture tests cover those changes. The signed build 2 APK predates them.
 
 ![Exact architecture, CoinGecko proxy, and mainnet balance-delta proof](docs/proof-summary.png)
 
-| Check              | How                                                                         | Expected               |
-| ------------------ | --------------------------------------------------------------------------- | ---------------------- |
-| Clean build        | `npm ci && npm run typecheck && npm run lint:check && npm run format:check` | exit 0                 |
-| App + widget tests | `npm test`                                                                  | 208 passed             |
-| Engine tests       | `cd server && npm ci && npm test`                                           | 70 passed              |
-| Mainnet payment    | [transaction](#mainnet-proof)                                               | 122.05 SKR → 1.00 USDC |
-| Signed APK         | SHA-256 in [Try it](#try-it-devnet-no-funds-needed)                         | `6856940e…7ed4aa`      |
+| Check              | How                                                                                                             | Expected               |
+| ------------------ | --------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Clean build        | `npm ci && npm run typecheck && npm run lint:check && npm run format:check` (CI runs typecheck, lint and tests) | exit 0                 |
+| App + widget tests | `npm test`                                                                                                      | 208 passed             |
+| Engine tests       | `cd server && npm ci && npm test`                                                                               | 70 passed              |
+| Mainnet payment    | [transaction](#mainnet-proof)                                                                                   | 122.05 SKR → 1.00 USDC |
+| Signed APK         | SHA-256 in [Try it](#try-it-devnet-no-funds-needed)                                                             | `6856940e…7ed4aa`      |
 
 Every claim (mainnet proof, signing, hard stops) is indexed with its file in
 [docs/EVIDENCE_LEDGER.md](docs/EVIDENCE_LEDGER.md).
@@ -82,17 +84,24 @@ If Exact explicitly says nothing was sent, reopen the bill for a fresh request. 
 
 **Then try a split.** Tap **Try a sample receipt**, check the €17.40 total, choose **More people** and
 **Split into 2 shares**. Open a share and tap **Pay this on this phone**. Try a different token for the second
-share. Open **Proof** after restarting Exact and check for a receipt for each share.
+share. Open **Proof** after restarting Exact and check for a receipt for each share. If a share still says pending after
+about a minute, open **Proof** first. Pay that share again only if Proof has no receipt for it.
 
 Devnet test payments use the live mainnet exact-out quote; a test desk settles the same amounts with test tokens in
-one atomic devnet transaction and pays the fee. Mainnet mode pays with a real swap straight into the payee's USDC
-account.
+one atomic devnet transaction and pays the fee. On devnet, charges and splits pay a shared demo wallet
+(`n8wPMpfctWnfpXNBwiZBuoiny9Gjs8L5MpDX6HHRaGh`) so you can test with one phone. The receipt still proves the exact
+amount arrived. In **Mainnet** mode a charge pays the wallet you connect, in real USDC.
+
+**Use it for real.** Switch to **Mainnet**, photograph your own paper bill (or enter an amount) on **Charge** or
+**Split**, and show or share the Solana Pay QR. The other phone scans it and pays with any supported token; Exact
+verifies that exact USDC landed in your connected wallet. The 122.05 SKR → 1.00 USDC mainnet transaction below is that
+path.
 
 ### Mainnet proof
 
 One real payment through the deployed server, signed by a small throwaway wallet: 122.05 SKR in,
 exactly 1.00 USDC out to the payee, one signature, found by its Solana Pay reference
-([transaction](https://explorer.solana.com/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY)).
+([Solana Explorer](https://explorer.solana.com/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY) · [Solscan](https://solscan.io/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY)).
 `server/scripts/mainnet-proof.ts` repeats it from any funded wallet (dry run unless `--go`).
 
 ## How CoinGecko API is used
@@ -167,7 +176,7 @@ change the amount before charging or splitting. The photo is not stored.
 ## Built during the hackathon
 
 Everything in this repository was built from 5 December 2026, starting from the official template's scaffold (first private
-commit). The payment engine (`server/`), the bill reader, the devnet test desk, all app screens and the CI end-to-end
+commit). Dated commit list: [docs/HISTORY.md](docs/HISTORY.md). The payment engine (`server/`), the bill reader, the devnet test desk, all app screens and the CI end-to-end
 tests are new.
 
 ## Setup

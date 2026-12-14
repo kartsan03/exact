@@ -1,0 +1,53 @@
+Run: 48970601361 (Lane B · Android 15 emulator · Exact v1.0.1 build 2)
+APK SHA-256 logged by runner:
+2026-12-12T12:07:57.9911447Z 6856940ebf48e6aad373fb246fcd50b2089b716bbc3a50d0c305e741c57ed4aa  apk/android/app/build/outputs/apk/release/app-release.apk
+
+=== payment flow ===
+  PASS   1. home shows the demo bill
+  PASS   2. lookalike stops before payment
+  PASS   3. demo shows ranked examples and connect
+  PASS   4. connect in fakewallet
+  PASS   5. test tokens show tSKR
+  PASS   6. approved payment is verified on chain
+  PASS   7. receipt appears in Proof
+  PASS   7b. receipt survives an app restart
+  PASS   8. declined payment is handled
+  PASS   9. one-phone Charge payment has a verified receipt
+  PASS   10. Charge finds the payment and shows its paid state
+  PASS   11a. first share paid with tSKR has a verified receipt
+  FAIL   11b. second share -- tBONK payment or receipt confirmation failed
+  FAIL   11c. split confirmation -- Charge did not verify both shares
+  FAIL   11d. split restart -- two receipts of 1.50 USDC not found in Proof after reopening
+  PASS   12a. sample bill is read as 17.40 EUR
+  PASS   12b. sample bill is split into two shares of 8.70 EUR
+=== 14 passed, 3 failed ===
+
+=== preflight ===
+  app:    xyz.cryptobebra.exact
+  wallet: com.solana.mobilewalletadapter.fakewallet
+  baseline: disconnected
+
+=== flows ===
+  PASS   connect binds an account
+  PASS   balance is read
+  PASS   sign message reports success
+  PASS   sign in reports success
+  PASS   cluster switches to testnet
+  PASS   cluster switches back to devnet
+  PASS   disconnect clears the account
+
+=== wallet-side failures ===
+  PASS   declined authorization (text="Connection declined")
+  PASS   wallet internal error (text="Something went wrong")
+  PASS   unsupported cluster (text="Something went wrong")
+  PASS   invalid payload (text="Something went wrong")
+
+=== 11 passed, 0 failed ===
+
+=== timing ===
+install_s=39
+launch_to_screen_s=14
+pay_s=801
+e2e_s=1067
+total_s=1120
+rc=3
