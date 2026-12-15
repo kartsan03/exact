@@ -44,8 +44,9 @@ twice), then looks the payment up by its Solana Pay reference. A payment it cann
 Check **Proof** before paying again.
 
 **What the newer source adds.** The [Dec 13 source](PROVENANCE.md) refuses to sign a second payment for a bill that
-already has a receipt or a pending entry, and the server keeps a payment pending while the RPC has not yet indexed its
-balance changes. Fixture tests cover both. The signed build 2 APK and the live API predate them.
+already has a receipt or a pending entry. The signed build 2 APK predates that guard. The server also keeps a payment
+pending while the RPC has not yet indexed its balance changes; the live API runs that fix since Dec 15. Fixture tests
+cover both.
 
 ## Verify the build and payment
 
