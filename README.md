@@ -112,7 +112,7 @@ path.
 One real payment through the deployed server, signed by a small throwaway wallet: 122.05 SKR in,
 exactly 1.00 USDC out to the payee, one signature, found by its Solana Pay reference
 ([Solana Explorer](https://explorer.solana.com/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY) · [Solscan](https://solscan.io/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY)).
-`server/scripts/mainnet-proof.ts` repeats it from any funded wallet (dry run unless `--go`).
+`server/scripts/mainnet-proof.ts` repeats it from any funded wallet: from `server/` after `npm ci`, run `npx tsx scripts/mainnet-proof.ts <api base> <signer dir> <evidence dir>` (dry run unless `--go`).
 
 ## How CoinGecko API is used
 
@@ -207,7 +207,7 @@ cd server
 npm ci
 cp .env.example .env            # add your CoinGecko API key and a devnet desk key
 npm test                        # unit tests
-npm run dev                     # local API on :8787
+node --env-file=.env --import tsx scripts/dev-server.ts  # local API on :8787, reads .env
 node scripts/build-vercel.mjs   # self-contained bundles in .vercel-out/ for deployment
 ```
 
