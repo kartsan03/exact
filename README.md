@@ -24,7 +24,8 @@ Exact verified that the recipient's balance rose by **exactly 1.00 USDC**
 [Android 15 emulator results](docs/EVIDENCE_LEDGER.md#build-2-on-android-15). All three test logs record this APK's SHA-256.
 
 - **Devnet split.** Lane A passed **17/17** payment checks. Both tSKR and tBONK receipts survived a restart.
-  Lane B passed **14/17**. The second share stayed pending.
+  Lane B passed **14/17**: the tBONK share was still unconfirmed after 90 seconds, so Exact kept it pending
+  instead of marking it paid. All 3 failed checks come from that one share.
 - **12-second outage.** A separate test passed **4/4** checks. The network dropped right after approval. Exact kept
   the payment pending and did not reopen the wallet. [Proof after restart](docs/screenshots/proof-after-restart.png)
   showed one earlier receipt and one pending payment. The devnet check found no second payment.
