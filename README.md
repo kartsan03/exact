@@ -12,16 +12,21 @@ Approve the 4.20 USDC bill once. Check the receipt in **Proof**. [Full walkthrou
 The film shows a $3 devnet split. Your first try is the 4.20 USDC café bill, then the €17.40 sample receipt. The one real-money payment is 122.05 SKR → 1.00 USDC on mainnet.
 
 Split a bill among up to six friends using SKR, BONK, JUP, SOL or USDC.
-Exact compares routes and checks the requested mint against CoinGecko before opening the wallet.
+Before the wallet opens, Exact compares routes and calls [seven CoinGecko endpoints](#how-coingecko-api-is-used) to
+check the requested mint, price each token and convert the bill. A token posing as USDC is a hard stop: Exact shows no
+pay button, and the server refuses to build the payment.
 
 **What counts as paid?** In [one mainnet payment](#mainnet-proof), the sender spent **122.05 SKR**.
-Exact verified that the recipient's balance rose by **exactly 1.00 USDC**.
+Exact verified that the recipient's balance rose by **exactly 1.00 USDC**
+([Solscan](https://solscan.io/tx/4HbXxqTvpSBDsoJCvDdeA8vMEpJRzaKQWyeaoUhXjbrMriq6wf1R3j54vju3UnjRmdE7qqdu5xdxHDREFuwojkSY)).
 
-**Signed APK · v1.0.1 build 2** · [Android 15 emulator results](docs/EVIDENCE_LEDGER.md#build-2-on-android-15)
+**Signed APK · v1.0.1 build 2** · built from `ae50ee7` by run `48654207975` ·
+[Android 15 emulator results](docs/EVIDENCE_LEDGER.md#build-2-on-android-15). All three test logs record this APK's SHA-256.
 
 - **Devnet split.** Lane A passed **17/17** payment checks. Both tSKR and tBONK receipts survived a restart.
   Lane B passed **14/17**. The second share stayed pending.
-- **12-second outage.** A separate test passed **4/4** checks. [Proof after restart](docs/screenshots/proof-after-restart.png)
+- **12-second outage.** A separate test passed **4/4** checks. The network dropped right after approval. Exact kept
+  the payment pending and did not reopen the wallet. [Proof after restart](docs/screenshots/proof-after-restart.png)
   showed one earlier receipt and one pending payment. The devnet check found no second payment.
 
 ## Try three things without spending money
@@ -34,9 +39,13 @@ Exact verified that the recipient's balance rose by **exactly 1.00 USDC**.
 Android 15 emulator, **v1.0.1 build 2**. The first screen uses sample holdings. The second blocks a mainnet
 lookalike before signing. The third shows two devnet payments. The web tour shows build 2. The café split animation is illustrative.
 
-**If a payment stays pending**, check **Proof** before paying again. The [newer source](PROVENANCE.md)
-also checks saved payment references before signing and waits for missing transaction details.
-Fixture tests cover those changes. The signed build 2 APK predates them.
+**When a send gets no answer**, build 2 sends the same signed transaction once more (Solana never runs one signature
+twice), then looks the payment up by its Solana Pay reference. A payment it cannot confirm stays pending in **Proof**.
+Check **Proof** before paying again.
+
+**What the newer source adds.** The [Dec 13 source](PROVENANCE.md) refuses to sign a second payment for a bill that
+already has a receipt or a pending entry, and the server keeps a payment pending while the RPC has not yet indexed its
+balance changes. Fixture tests cover both. The signed build 2 APK and the live API predate them.
 
 ## Verify the build and payment
 
