@@ -66,6 +66,9 @@ Every claim (mainnet proof, signing, hard stops) is indexed with its file in
 
 ## Try it (devnet, no funds needed)
 
+**The server this APK calls was shut down on 22 December 2026.** The steps below show how v1.0.1 worked while it was up.
+To run Exact now, start your own server and build the app with `EXPO_PUBLIC_API_URL` pointing at it ([Setup](#setup)).
+
 [Download Exact v1.0.1 (build 2)](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk)
 (100,208,053 bytes, 95.57 MiB) for arm64-v8a phones and x86_64 emulators. You can install it without the dApp Store.
 
@@ -194,7 +197,7 @@ Use Node 22. For the Expo app, React Native 0.88 also needs the Android SDK and 
 
 ```bash
 npm ci
-cp .env.example .env            # optional: point EXPO_PUBLIC_API_URL at your own server
+cp .env.example .env            # point EXPO_PUBLIC_API_URL at your own server
 npm run android:build
 cd android && ./gradlew assembleRelease
 ```
