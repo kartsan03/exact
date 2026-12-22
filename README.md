@@ -4,7 +4,7 @@ Photograph a bill on Android. Friends pay in different tokens, and Exact checks 
 
 ![Exact on Android. Two friends paid a $3 bill in separate shares.](docs/header.png)
 
-[Watch 44s demo](https://youtu.be/a3xK8qPd0VQ) · [Download the Android APK · v1.0.1](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk) · [Direct mirror](https://exact.cryptobebra.xyz/download) · [Install and try it](#try-it-devnet-no-funds-needed) · [60-second tour](https://exact.cryptobebra.xyz/#proof) · [Verify the payment](#mainnet-proof)
+[Watch 44s demo](https://youtu.be/a3xK8qPd0VQ) · [Download the Android APK · v1.0.1](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk) · [Install and try it](#try-it-devnet-no-funds-needed) · [Verify the payment](#mainnet-proof)
 
 **First payment** · In Devnet test, open **Try a demo bill**, connect a test wallet and choose **tSKR**.
 Approve the 4.20 USDC bill once. Check the receipt in **Proof**. [Full walkthrough](#try-it-devnet-no-funds-needed).
@@ -38,7 +38,7 @@ Exact verified that the recipient's balance rose by **exactly 1.00 USDC**
 |                       Try a demo bill                       |                           Try a lookalike request                           |                   Pay on devnet with test tokens                   |
 
 Android 15 emulator, **v1.0.1 build 2**. The first screen uses sample holdings. The second blocks a mainnet
-lookalike before signing. The third shows two devnet payments. The web tour shows build 2. The café split animation is illustrative.
+lookalike before signing. The third shows two devnet payments. The café split animation is illustrative.
 
 **When a send gets no answer**, build 2 sends the same signed transaction once more (Solana never runs one signature
 twice), then looks the payment up by its Solana Pay reference. A payment it cannot confirm stays pending in **Proof**.
@@ -67,12 +67,10 @@ Every claim (mainnet proof, signing, hard stops) is indexed with its file in
 ## Try it (devnet, no funds needed)
 
 [Download Exact v1.0.1 (build 2)](https://github.com/kartsan03/exact/releases/download/v1.0.1/exact-v1.0.1-vc2-universal.apk)
-or use the [direct APK mirror](https://exact.cryptobebra.xyz/download). Both deliver `exact-v1.0.1-vc2-universal.apk`
 (100,208,053 bytes, 95.57 MiB) for arm64-v8a phones and x86_64 emulators. You can install it without the dApp Store.
 
-Choose the downloaded file in the [local browser verifier](https://exact.cryptobebra.xyz/#verify). Install only if it
-matches the release. You can also [check the signing certificate](docs/EVIDENCE_LEDGER.md#2-release-apk-signing-and-app-identity)
-and compare the SHA-256 below.
+Install only if the SHA-256 of the downloaded file matches the one below. You can also
+[check the signing certificate](docs/EVIDENCE_LEDGER.md#2-release-apk-signing-and-app-identity).
 
 ```text
 6856940ebf48e6aad373fb246fcd50b2089b716bbc3a50d0c305e741c57ed4aa
